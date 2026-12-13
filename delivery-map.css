@@ -1,0 +1,43 @@
+.delivery-tracking{margin-top:16px;padding:18px;border:1px solid rgba(255,255,255,.1);border-radius:18px;background:radial-gradient(ellipse at 92% 3%,rgba(255,100,45,.11),transparent 35%),linear-gradient(145deg,#20221e,#151917);box-shadow:0 18px 44px rgba(0,0,0,.2);overflow:hidden}
+.delivery-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.delivery-kicker{display:block;color:#ffb23e;font:700 9px/1.5 "DM Sans",sans-serif;letter-spacing:.14em;direction:ltr;text-align:right}
+.delivery-heading h3{margin:4px 0 0;color:#f4f0e8;font-size:17px}
+.delivery-simulation-badge{display:flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid rgba(184,215,114,.2);border-radius:999px;background:rgba(184,215,114,.07);color:#cce899;font-size:10px;white-space:nowrap}
+.delivery-simulation-badge i,.delivery-live-dot{width:7px;height:7px;border-radius:50%;background:#b8d772;box-shadow:0 0 12px rgba(184,215,114,.8);animation:delivery-pulse 1.5s infinite}
+.delivery-notice{margin:9px 0 12px;color:#999d91;font-size:10px;line-height:1.8}
+.delivery-map-frame{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.08);border-radius:14px;background:#17211f}
+.delivery-map{display:block;width:100%;height:auto;max-height:360px;aspect-ratio:1.62;object-fit:cover}
+.delivery-blocks{fill:#202d28;stroke:#2b3932;stroke-width:.4}
+.delivery-roads{fill:none;stroke:#39433c;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1.4 1.4}
+.delivery-street-labels{fill:#718177;font-family:"Vazirmatn",sans-serif;font-size:2.2px;opacity:.8}
+.delivery-map-legend{fill:#e9e9dc;font-family:"Vazirmatn",sans-serif;font-size:2.2px}
+.delivery-route-shadow,.delivery-route{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.delivery-route-shadow{stroke:#111713;stroke-width:2.8;opacity:.9}
+.delivery-route{stroke:#ff7546;stroke-width:1.35;stroke-dasharray:2.7 2;filter:drop-shadow(0 0 1.8px rgba(255,100,45,.8));animation:delivery-route-flow 1.2s linear infinite}
+.delivery-origin-marker,.delivery-destination-marker,.delivery-courier-marker{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.delivery-destination-pulse{animation:delivery-destination-pulse 2s ease-out infinite}
+.delivery-map-compass{position:absolute;top:10px;left:11px;width:28px;height:38px;border:1px solid rgba(255,255,255,.1);border-radius:8px;background:rgba(13,20,17,.8);color:#d8dfce;text-align:center;font:700 9px/17px "DM Sans",sans-serif;direction:ltr}
+.delivery-trip-info{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0 9px}
+.delivery-location{display:flex;align-items:center;gap:8px;color:#e9e8dd;font-size:11px}
+.delivery-destination-label{color:#ffcb83;font-size:10px}
+.delivery-progress{height:5px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden}
+.delivery-progress-fill{height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#ffb23e,#ff642d);box-shadow:0 0 14px rgba(255,100,45,.42);transition:width .8s ease}
+.delivery-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.delivery-metrics>div{padding:9px 11px;border:1px solid rgba(255,255,255,.07);border-radius:10px;background:rgba(255,255,255,.025)}
+.delivery-metrics small{display:block;color:#9da095;font-size:9px}
+.delivery-metrics strong{display:block;margin-top:4px;color:#f1eee5;font-size:12px}
+.delivery-metrics strong span{color:#ffb23e;font:700 10px "DM Sans",sans-serif}
+.delivery-arrival{display:flex;align-items:center;gap:12px;margin-top:13px;padding:13px;border:1px solid rgba(184,215,114,.35);border-radius:12px;background:linear-gradient(100deg,rgba(184,215,114,.12),rgba(184,215,114,.035));animation:delivery-arrival-in .6s ease both}
+.delivery-arrival[hidden]{display:none}
+.delivery-arrival-icon{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:#b8d772;color:#171c15;font-size:20px;font-weight:800}
+.delivery-arrival strong{color:#d9f3a5;font-size:12px}
+.delivery-arrival p{margin:3px 0 0;color:#c0c5b7;font-size:10px}
+.delivery-updated{display:flex;justify-content:space-between;margin:9px 0 0;color:#777e75;font-size:9px}
+.delivery-tracking.is-delivered .delivery-live-dot{background:#b8d772}
+.delivery-error{margin:8px 0 0;color:#ff9878;font-size:10px}
+@keyframes delivery-pulse{50%{opacity:.42;transform:scale(.76)}}
+@keyframes delivery-destination-pulse{0%{opacity:.8;transform:scale(.65)}100%{opacity:0;transform:scale(1.7)}}
+@keyframes delivery-route-flow{to{stroke-dashoffset:-9.4}}
+@keyframes delivery-arrival-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.delivery-tracking{padding:13px}.delivery-map{aspect-ratio:1.25}.delivery-heading h3{font-size:15px}.delivery-simulation-badge{font-size:9px;padding:5px 8px}.delivery-trip-info{align-items:flex-start;flex-direction:column}.delivery-metrics{gap:6px}.delivery-metrics>div{padding:8px 7px}.delivery-metrics strong{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.delivery-simulation-badge i,.delivery-live-dot,.delivery-destination-pulse,.delivery-route,.delivery-arrival{animation:none}.delivery-origin-marker,.delivery-destination-marker,.delivery-courier-marker,.delivery-progress-fill{transition:none}}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>پنل مدیریت سفارش‌ها | فلیم اَند کرافت</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/delivery-map.css">
+  <style>
+    :root { color-scheme: dark; --bg:#10100f; --panel:#1c1c19; --line:rgba(255,255,255,.12); --text:#f4f0e8; --muted:#a6a49b; --orange:#ff642d; --lime:#b8d772; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:"Vazirmatn",sans-serif; }
+    button,input { font:inherit; }
+    button { cursor:pointer; }
+    .wrap { width:min(1120px,calc(100% - 32px)); margin:40px auto; }
+    .topbar,.order-head,.order-actions { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .topbar { margin-bottom:24px; }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { font-size:clamp(24px,4vw,36px); }
+    h2 { font-size:21px; }
+    .muted,.subtle { color:var(--muted); }
+    .panel,.order { padding:22px; border:1px solid var(--line); border-radius:16px; background:var(--panel); }
+    .login { width:min(420px,calc(100% - 32px)); margin:10vh auto; }
+    .field { display:grid; gap:7px; margin:15px 0; }
+    .field input { min-height:46px; padding:0 12px; border:1px solid var(--line); border-radius:9px; background:#11110f; color:var(--text); }
+    .button { min-height:42px; padding:0 15px; border:1px solid var(--line); border-radius:9px; background:#292924; color:var(--text); font-weight:700; }
+    .button.primary { border-color:var(--orange); background:var(--orange); color:#17120f; }
+    .button.danger { color:#ff9878; }
+    .button:disabled { cursor:wait; opacity:.55; }
+    .error { min-height:24px; color:#ff9878; }
+    .orders { display:grid; gap:14px; }
+    .order h2 { margin-bottom:6px; }
+    .customer { display:grid; gap:5px; margin:14px 0; color:var(--muted); overflow-wrap:anywhere; }
+    .items { margin:10px 0; padding-inline-start:22px; color:#dedbd2; }
+    .status { display:inline-block; padding:4px 10px; border-radius:99px; background:rgba(184,215,114,.12); color:var(--lime); font-size:12px; }
+    .order-actions { justify-content:flex-start; flex-wrap:wrap; margin-top:16px; }
+    .toolbar { display:flex; align-items:center; gap:10px; }
+    [hidden] { display:none !important; }
+    @media(max-width:600px) { .wrap { margin:22px auto; } .panel,.order { padding:16px; } .topbar { align-items:flex-start; } }
+  </style>
+</head>
+<body>
+  <main class="login panel" id="loginView">
+    <h1>ورود مدیر رستوران</h1>
+    <p class="muted">مشاهده و مدیریت سفارش‌های مشتریان</p>
+    <form id="loginForm" autocomplete="on">
+      <label class="field"><span>نام کاربری</span><input name="username" autocomplete="username" required maxlength="100"></label>
+      <label class="field"><span>رمز عبور</span><input name="password" type="password" autocomplete="current-password" required maxlength="200"></label>
+      <button class="button primary" type="submit">ورود به پنل</button>
+      <p class="error" id="loginError" role="alert"></p>
+    </form>
+  </main>
+  <main class="wrap" id="dashboard" hidden>
+    <header class="topbar">
+      <div><h1>مدیریت سفارش‌ها</h1><p class="muted">اطلاعات سفارش‌ها فقط برای مدیر واردشده نمایش داده می‌شود. با «ارسال به پیک»، مسیر فرضی هر ثانیه به‌روز می‌شود.</p></div>
+      <div class="toolbar"><button class="button" id="refreshButton" type="button">به‌روزرسانی</button><button class="button danger" id="logoutButton" type="button">خروج امن</button></div>
+    </header>
+    <p class="error" id="dashboardError" role="alert"></p>
+    <section class="panel" id="inventoryPanel" style="margin-bottom:18px"><h2 style="margin-top:0">موجودی منو</h2><div id="inventoryControls"></div></section>
+    <section class="orders" id="orders" aria-live="polite"></section>
+  </main>
+  <script src="/delivery-map.js" defer></script>
+  <script src="/admin.js" defer></script>
+</body>
+</html>

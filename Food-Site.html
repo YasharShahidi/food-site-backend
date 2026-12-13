@@ -1,0 +1,1373 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10100f">
+  <meta name="description" content="FLAME & CRAFT — elevated street food, made fresh and delivered hot.">
+  <title>FLAME & CRAFT — A little fire. A lot of flavor.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #10100f;
+      --ink-soft: #171715;
+      --panel: #1c1c19;
+      --paper: #f4f0e8;
+      --muted: #a6a49b;
+      --line: rgba(255,255,255,.11);
+      --orange: #ff642d;
+      --amber: #ffb23e;
+      --lime: #b8d772;
+      --font-display: "Space Grotesk", sans-serif;
+      --font-body: "DM Sans", sans-serif;
+      --font-persian: "Vazirmatn", "DM Sans", sans-serif;
+      --max: 1240px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    body { margin: 0; background: var(--ink); color: var(--paper); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+    html[lang="fa"] body { font-family: var(--font-persian); }
+    html[lang="fa"] body * { font-family: var(--font-persian); }
+    html[lang="fa"] .display, html[lang="fa"] .brand, html[lang="fa"] .drawer-head h2, html[lang="fa"] .dialog h2 { letter-spacing: 0; line-height: 1.35; }
+    html[lang="fa"] .eyebrow { letter-spacing: 0; }
+    html[lang="fa"] .nav-links, html[lang="fa"] .cart-trigger, html[lang="fa"] .button, html[lang="fa"] .filter-btn { letter-spacing: 0; }
+    html[lang="fa"] .drawer { right: auto; left: 0; border-right: 1px solid var(--line); border-left: 0; transform: translateX(-102%); }
+    html[lang="fa"] .drawer.open { transform: translateX(0); }
+    html[lang="fa"] .photo-caption { left: auto; right: 22px; }
+    body.drawer-open { overflow: hidden; }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--lime); font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    .eyebrow::before { width: 18px; height: 1px; background: currentColor; content: ""; }
+    .display { margin: 0; font-family: var(--font-display); font-weight: 600; letter-spacing: -.065em; line-height: .94; }
+    .section { padding: 112px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 40px; }
+    .section-head h2 { max-width: 680px; margin: 14px 0 0; font-size: clamp(38px, 5.4vw, 68px); }
+    .section-head p { max-width: 330px; margin: 0 0 5px; color: var(--muted); line-height: 1.7; }
+
+    /* Floating glass navigation */
+    .nav-shell { position: fixed; z-index: 20; top: 14px; left: 0; width: 100%; padding-inline: 20px; }
+    .nav { display: flex; align-items: center; justify-content: space-between; width: min(1320px, 100%); min-height: 66px; margin: auto; padding: 0 22px; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; background: rgba(20,20,18,.79); backdrop-filter: blur(18px); }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 14px; font-weight: 700; letter-spacing: -.04em; white-space: nowrap; }
+    .brand-mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 11px; background: var(--orange); color: #17120f; }
+    .brand-mark svg { animation: flicker 2.8s ease-in-out infinite; }
+    @keyframes flicker { 0%,100% { transform: rotate(-5deg) scale(1); } 50% { transform: rotate(5deg) scale(1.08); } }
+    .nav-links { display: flex; align-items: center; gap: clamp(16px, 2.6vw, 34px); color: #d1cec5; font-size: 12px; font-weight: 600; }
+    .nav-links a { transition: color .2s; }
+    .nav-links a:hover { color: var(--amber); }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .language-toggle { min-height: 40px; padding: 0 13px; border: 1px solid var(--line); border-radius: 11px; background: rgba(255,255,255,.04); cursor: pointer; font-size: 11px; font-weight: 700; }
+    .cart-trigger { position: relative; display: inline-flex; align-items: center; gap: 10px; min-height: 42px; padding: 0 15px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.05); cursor: pointer; font-size: 12px; font-weight: 700; }
+    .cart-count { display: grid; min-width: 19px; height: 19px; place-items: center; padding-inline: 4px; border-radius: 99px; background: var(--orange); color: #17120f; font-size: 10px; }
+    .cart-count.burst { animation: cart-burst .55s cubic-bezier(.2,.8,.2,1); }
+    @keyframes cart-burst { 0% { transform: scale(.7); box-shadow: 0 0 0 0 rgba(255,100,45,.7); } 55% { transform: scale(1.28); box-shadow: 0 0 0 10px rgba(255,100,45,0); } 100% { transform: scale(1); } }
+    .cart-flame-trail { position: absolute; width: 58px; height: 58px; right: -10px; bottom: -39px; pointer-events: none; border-radius: 50%; opacity: 0; background: radial-gradient(circle,rgba(255,178,62,.75) 0 8%,rgba(255,100,45,.42) 9% 18%,transparent 19%); }
+    .cart-flame-trail.burning { opacity: 1; animation: flame-trail .7s ease-out; }
+    @keyframes flame-trail { 0% { transform: translate(-8px,8px) scale(.25) rotate(20deg); } 70% { opacity: 1; } 100% { transform: translate(-52px,-14px) scale(1.25) rotate(-18deg); opacity: 0; } }
+    .menu-toggle { display: none; width: 42px; height: 42px; place-items: center; border: 1px solid var(--line); border-radius: 12px; background: transparent; cursor: pointer; }
+
+    /* Hero */
+    .hero { position: relative; display: grid; min-height: 760px; align-items: center; overflow: hidden; padding: 150px 0 92px; background: radial-gradient(ellipse at 77% 47%, rgba(255,97,38,.11), transparent 36%), linear-gradient(115deg, #10100f 35%, #171512 100%); }
+    .hero::after { position: absolute; right: -160px; bottom: -360px; width: 760px; height: 760px; border: 1px solid rgba(255,178,62,.08); border-radius: 50%; box-shadow: 0 0 0 54px rgba(255,178,62,.02), 0 0 0 108px rgba(255,178,62,.018); content: ""; pointer-events: none; }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 20px; }
+    .hero-copy { position: relative; z-index: 2; padding: 20px 0; animation: rise .8s both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    .hero h1 { max-width: 700px; margin: 24px 0; font-size: clamp(54px, 7.2vw, 96px); }
+    .hero h1 .accent { color: var(--orange); }
+    .hero-copy > p { max-width: 455px; margin: 0; color: #b8b5ac; font-size: 15px; line-height: 1.75; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 32px; }
+    .button { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 21px; overflow: hidden; border: 1px solid transparent; border-radius: 12px; background: var(--orange); color: #17120f; cursor: pointer; font-size: 12px; font-weight: 700; transition: transform .22s, box-shadow .22s, background .22s; }
+    .button::after { position: absolute; top: -70%; left: -70%; width: 35%; height: 240%; background: rgba(255,255,255,.2); content: ""; transform: rotate(25deg); transition: left .5s; }
+    .button:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(255,100,45,.23); }
+    .button:hover::after { left: 130%; }
+    .button-outline { border-color: var(--line); background: rgba(255,255,255,.04); color: var(--paper); }
+    .button-outline:hover { background: rgba(255,255,255,.1); box-shadow: none; }
+    .hero-proof { display: flex; align-items: center; gap: 12px; margin-top: 48px; color: var(--muted); font-size: 11px; }
+    .avatar-stack { display: flex; padding-left: 6px; }
+    .avatar { display: grid; width: 28px; height: 28px; margin-left: -6px; place-items: center; border: 2px solid var(--ink); border-radius: 50%; background: linear-gradient(135deg,#af7046,#f2c48c); color: #24160e; font-size: 9px; font-weight: 700; }
+    .avatar:nth-child(2) { background: linear-gradient(135deg,#78915e,#d1d79b); }
+    .avatar:nth-child(3) { background: linear-gradient(135deg,#b57f92,#edc2a7); }
+    .stars { color: var(--amber); letter-spacing: .09em; }
+    .hero-art { position: relative; display: grid; min-height: 490px; place-items: center; }
+    .hero-art::before { position: absolute; width: min(94%, 500px); aspect-ratio: 1; border: 1px solid rgba(255,255,255,.08); border-radius: 50%; background: radial-gradient(circle, rgba(255,100,45,.1), transparent 69%); content: ""; }
+    .hero-photo { position: relative; width: min(100%, 570px); filter: drop-shadow(0 28px 50px rgba(0,0,0,.5)); animation: float 5.2s ease-in-out infinite; transform: rotate(-5deg); }
+    .hero-photo img { width: 100%; aspect-ratio: 1.16; object-fit: cover; border: 1px solid rgba(255,255,255,.15); border-radius: 48% 45% 43% 47%; box-shadow: 0 0 0 10px rgba(255,255,255,.025); }
+    @keyframes float { 0%,100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-13px) rotate(-2deg); } }
+    .float-tag { position: absolute; display: inline-flex; align-items: center; gap: 8px; padding: 11px 14px; border: 1px solid rgba(255,255,255,.13); border-radius: 12px; background: rgba(28,28,25,.85); backdrop-filter: blur(12px); box-shadow: 0 12px 32px rgba(0,0,0,.25); font-size: 11px; font-weight: 700; }
+    .float-tag svg { color: var(--amber); }
+    .tag-top { top: 10%; right: 3%; animation: float 4.2s ease-in-out infinite .4s; }
+    .tag-bottom { bottom: 12%; left: 0; animation: float 4.8s ease-in-out infinite .9s; }
+    .hero-scroll { position: absolute; bottom: 30px; left: 50%; display: flex; align-items: center; gap: 9px; color: #7c7a73; font-size: 9px; letter-spacing: .15em; text-transform: uppercase; transform: translateX(-50%); }
+    .scroll-line { width: 28px; height: 1px; background: var(--orange); }
+
+    /* Brand ticker */
+    .ticker { overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #141412; }
+    .ticker-track { display: flex; width: max-content; align-items: center; gap: 32px; padding: 19px 0; animation: marquee 28s linear infinite; }
+    .ticker-track span { color: #cecbc1; font-family: var(--font-display); font-size: 13px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; }
+    .ticker-track b { color: var(--orange); font-size: 15px; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    /* Menu */
+    .menu-section { background: #121210; }
+    .filters { display: flex; gap: 9px; margin-bottom: 28px; overflow-x: auto; scrollbar-width: none; }
+    .filters::-webkit-scrollbar { display: none; }
+    .filter-btn { flex: 0 0 auto; min-height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 99px; background: transparent; color: #aaa79e; cursor: pointer; font-size: 11px; font-weight: 600; transition: .2s ease; }
+    .filter-btn:hover, .filter-btn.active { border-color: var(--orange); background: rgba(255,100,45,.12); color: #ff906a; }
+    .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .menu-card { overflow: hidden; border: 1px solid var(--line); border-radius: 17px; background: linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018)); transition: transform .25s, border-color .25s, box-shadow .25s; animation: rise .45s both; }
+    .menu-card:hover { transform: translateY(-5px); border-color: rgba(255,100,45,.4); box-shadow: 0 20px 45px rgba(0,0,0,.22); }
+    .card-image { position: relative; overflow: hidden; background: #24221d; }
+    .card-image img { width: 100%; aspect-ratio: 1.38; object-fit: cover; transition: transform .5s; }
+    .menu-card:hover .card-image img { transform: scale(1.055); }
+    .card-badge { position: absolute; top: 13px; left: 13px; padding: 7px 9px; border: 1px solid rgba(255,255,255,.14); border-radius: 99px; background: rgba(15,15,14,.75); backdrop-filter: blur(8px); color: var(--paper); font-size: 9px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+    .card-heart { position: absolute; top: 12px; right: 12px; display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid rgba(255,255,255,.15); border-radius: 50%; background: rgba(15,15,14,.75); cursor: pointer; }
+    .card-heart:hover { color: var(--orange); }
+    .card-content { padding: 18px 18px 16px; }
+    .card-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .card-title-row h3 { margin: 0; font-family: var(--font-display); font-size: 18px; letter-spacing: -.04em; }
+    .card-price { color: var(--amber); font-size: 15px; font-weight: 700; white-space: nowrap; }
+    .card-desc { min-height: 38px; margin: 9px 0 14px; color: #aaa79e; font-size: 11px; line-height: 1.65; }
+    .card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 15px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 5px; }
+    .pill { padding: 5px 7px; border: 1px solid rgba(255,255,255,.09); border-radius: 99px; color: #b9b6ad; font-size: 9px; }
+    .heat { color: var(--orange); font-size: 11px; letter-spacing: -2px; white-space: nowrap; }
+    .card-add { display: flex; width: 100%; min-height: 42px; align-items: center; justify-content: center; gap: 8px; border: 1px solid rgba(255,100,45,.38); border-radius: 10px; background: rgba(255,100,45,.09); color: #ff9878; cursor: pointer; font-size: 11px; font-weight: 700; transition: .2s; }
+    .card-add:hover { background: var(--orange); color: #19120f; }
+    .menu-note { margin: 23px 0 0; color: #817f77; font-size: 10px; text-align: right; }
+
+    /* Build it */
+    .build-section { position: relative; overflow: hidden; background: radial-gradient(ellipse at 10% 75%, rgba(184,215,114,.06), transparent 32%), #171715; }
+    .build-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 72px; align-items: center; }
+    .build-copy h2 { margin: 16px 0; font-size: clamp(40px, 5vw, 66px); }
+    .build-copy p { max-width: 420px; color: var(--muted); font-size: 14px; line-height: 1.75; }
+    .build-preview { position: relative; display: grid; min-height: 420px; place-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: radial-gradient(circle at 50% 48%, rgba(255,100,45,.11), transparent 48%), #11110f; }
+    .build-burger { display: flex; width: min(280px,70%); flex-direction: column; align-items: center; filter: drop-shadow(0 18px 16px rgba(0,0,0,.42)); transition: transform .45s cubic-bezier(.2,.8,.2,1), filter .3s; transform-style: preserve-3d; cursor: grab; }
+    .build-burger.dragging { cursor: grabbing; filter: drop-shadow(0 24px 22px rgba(255,100,45,.18)); }
+    .bun-top { z-index: 9; width: 88%; height: 76px; border-radius: 100px 100px 18px 18px; background: radial-gradient(circle at 25% 24%,rgba(255,231,169,.9) 0 2px,transparent 3px),radial-gradient(circle at 62% 18%,rgba(255,231,169,.8) 0 2px,transparent 3px),linear-gradient(180deg,#f4c66e,#c77d35); box-shadow: inset 0 -8px 0 rgba(109,52,21,.22); transition: .35s; }
+    .bun-top.potato { background: radial-gradient(circle at 30% 25%,rgba(255,245,207,.7) 0 1px,transparent 2px),linear-gradient(180deg,#dba95e,#a9672d); }
+    .lettuce { z-index: 8; width: 100%; height: 20px; margin-top: -3px; border-radius: 45%; background: var(--lime); clip-path: polygon(0 40%,8% 10%,17% 42%,27% 0,39% 42%,50% 5%,61% 40%,74% 0,86% 40%,100% 14%,97% 100%,3% 100%); transition: .35s; }
+    .lettuce.hidden-layer { height: 0; margin: 0; opacity: 0; }
+    .cheese { z-index: 7; width: 94%; height: 15px; margin-top: -2px; background: #ffb53f; clip-path: polygon(0 0,100% 0,94% 100%,83% 70%,73% 100%,60% 60%,49% 100%,35% 75%,20% 100%,11% 70%,3% 100%); transition: .35s; }
+    .cheese.smoked { background: #dc7d32; }
+    .cheese.hidden-layer { height: 0; margin: 0; opacity: 0; }
+    .patty-stack { z-index: 6; display: grid; width: 93%; gap: 5px; margin-top: -3px; }
+    .patty { width: 100%; height: 42px; border: 1px solid #7a371e; border-radius: 18px; background: repeating-linear-gradient(165deg,#50291e,#50291e 8px,#613322 9px,#613322 11px); box-shadow: inset 0 -5px 8px rgba(24,10,5,.35); animation: patty-drop .38s cubic-bezier(.2,.8,.2,1); }
+    @keyframes patty-drop { from { opacity:0; transform:translateY(-18px) scale(.94); } to { opacity:1; transform:translateY(0) scale(1); } }
+    .builder-toppings { z-index: 5; display:flex; justify-content:center; width:94%; min-height:12px; margin:-2px 0; }
+    .builder-topping { height:12px; border-radius:8px; background:#f2ad31; box-shadow:0 8px 0 #7f9a42,8px -2px 0 #c84d2e; animation:topping-drop .35s cubic-bezier(.2,.8,.2,1); }
+    @keyframes topping-drop { from { transform:translateY(-16px) rotate(-8deg); } to { transform:translateY(0) rotate(0); } }
+    .sauce { z-index: 4; width: 82%; height: 11px; margin-top: -2px; border-radius: 50%; background: #d45b28; transition:.35s; }
+    .sauce.green { background:#91b75e; }.sauce.none { height:0;margin:0;opacity:0; }
+    .bun-bottom { z-index:3; width:86%; height:35px; margin-top:-2px; border-radius:8px 8px 30px 30px; background:linear-gradient(180deg,#dc9d4a,#ae662d); transition:.35s; }
+    .build-label { position: absolute; display: flex; align-items: center; gap: 8px; color: #b8b5ac; font-size: 10px; }
+    .build-label::before { width: 26px; height: 1px; background: var(--orange); content: ""; }
+    .label-left { top: 33%; left: 7%; }
+    .label-right { right: 7%; bottom: 30%; flex-direction: row-reverse; }
+    .builder-controls { display: grid; gap: 17px; }
+    .builder-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .builder-row label { color: #d9d6cd; font-size: 12px; font-weight: 600; }
+    .option-group { display: flex; flex-wrap: wrap; justify-content: end; gap: 7px; }
+    .option { min-height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 9px; background: transparent; color: #aaa79e; cursor: pointer; font-size: 10px; transition: .2s; }
+    .option.selected { border-color: var(--lime); background: rgba(184,215,114,.1); color: var(--lime); }
+    .builder-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 7px; }
+    .builder-total small { display: block; margin-bottom: 4px; color: var(--muted); font-size: 10px; }
+    .builder-total strong { color: var(--amber); font-family: var(--font-display); font-size: 25px; }
+
+    /* Craft / deals / reviews */
+    .deal-section { padding: 86px 0; background: #121210; }
+    .deal-card { position: relative; display: grid; min-height: 300px; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 24px; overflow: hidden; padding: 42px 7%; border: 1px solid rgba(255,178,62,.24); border-radius: 24px; background: radial-gradient(ellipse at 85% 48%,rgba(255,100,45,.22),transparent 42%), linear-gradient(110deg,#242019,#181613); }
+    .deal-card::after { position: absolute; top: -120px; right: 12%; width: 420px; height: 420px; border: 1px solid rgba(255,178,62,.13); border-radius: 50%; box-shadow: 0 0 0 35px rgba(255,178,62,.035),0 0 0 70px rgba(255,178,62,.025); content: ""; }
+    .deal-copy { position: relative; z-index: 1; }
+    .deal-copy h2 { max-width: 610px; margin: 15px 0; font-size: clamp(38px, 5vw, 64px); }
+    .deal-copy p { max-width: 440px; margin: 0 0 24px; color: #b3b0a6; font-size: 13px; line-height: 1.7; }
+    .deal-visual { position: relative; z-index: 1; display: grid; justify-items: center; }
+    .deal-visual img { width: min(100%, 340px); aspect-ratio: 1; object-fit: cover; border: 1px solid rgba(255,255,255,.12); border-radius: 50%; transform: rotate(5deg); }
+    .countdown { display: flex; align-items: center; gap: 7px; margin: 0 0 20px; color: var(--amber); font-family: var(--font-display); font-size: 19px; font-weight: 700; }
+    .countdown span { padding: 7px 9px; border: 1px solid rgba(255,178,62,.2); border-radius: 7px; background: rgba(255,178,62,.08); }
+    .craft-section { background: #10100f; }
+    .craft-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 54px; align-items: center; }
+    .craft-photo { position: relative; overflow: hidden; border-radius: 20px; }
+    .craft-photo img { width: 100%; aspect-ratio: 1.14; object-fit: cover; filter: saturate(.85); }
+    .craft-photo::after { position: absolute; inset: 45% 0 0; background: linear-gradient(transparent,rgba(0,0,0,.65)); content: ""; }
+    .photo-caption { position: absolute; z-index: 1; bottom: 20px; left: 22px; display: flex; align-items: center; gap: 11px; font-size: 11px; font-weight: 600; }
+    .play-icon { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid rgba(255,255,255,.6); border-radius: 50%; }
+    .craft-copy h2 { margin: 16px 0; font-size: clamp(38px, 5vw, 63px); }
+    .craft-copy > p { color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .craft-points { display: grid; gap: 17px; margin-top: 30px; }
+    .craft-point { display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; }
+    .point-icon { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid rgba(184,215,114,.25); border-radius: 10px; color: var(--lime); }
+    .craft-point strong { display: block; margin: 1px 0 4px; font-size: 12px; }
+    .craft-point span { color: var(--muted); font-size: 10px; line-height: 1.6; }
+    .reviews-section { background: #171715; }
+    .review-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 15px; }
+    .review-card { padding: 23px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.025); }
+    .review-stars { color: var(--amber); letter-spacing: .12em; }
+    .review-card blockquote { min-height: 84px; margin: 16px 0 21px; color: #d4d1c8; font-family: var(--font-display); font-size: 16px; line-height: 1.5; }
+    .review-author { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 10px; }
+    .review-author strong { color: var(--paper); font-size: 11px; }
+    .verified { margin-left: auto; color: var(--lime); font-size: 9px; }
+
+    /* Footer */
+    .footer { padding: 70px 0 25px; border-top: 1px solid var(--line); background: #0c0c0b; }
+    .footer-grid { display: grid; grid-template-columns: 1.2fr .8fr 1fr; gap: 55px; padding-bottom: 55px; }
+    .footer-brand p { max-width: 280px; margin: 16px 0; color: var(--muted); font-size: 11px; line-height: 1.75; }
+    .socials { display: flex; gap: 8px; margin-top: 20px; }
+    .socials a { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid var(--line); border-radius: 10px; color: #cbc8bf; font-size: 10px; transition: .2s; }
+    .socials a:hover { border-color: var(--orange); color: var(--orange); transform: translateY(-3px); }
+    .footer h3 { margin: 3px 0 18px; font-family: var(--font-display); font-size: 13px; }
+    .footer-links { display: grid; gap: 12px; color: var(--muted); font-size: 11px; }
+    .footer-links a:hover { color: var(--amber); }
+    .footer-note { margin: -7px 0 14px; color: var(--muted); font-size: 10px; line-height: 1.6; }
+    .newsletter { display: flex; gap: 7px; }
+    .newsletter input { width: 100%; min-width: 0; min-height: 43px; padding: 0 12px; border: 1px solid var(--line); border-radius: 9px; background: rgba(255,255,255,.04); color: var(--paper); font-size: 11px; }
+    .newsletter button { display: grid; width: 44px; flex: 0 0 44px; place-items: center; border: 0; border-radius: 9px; background: var(--orange); color: #17120f; cursor: pointer; }
+    .form-message { min-height: 16px; margin-top: 9px; color: var(--lime); font-size: 10px; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 14px; padding-top: 20px; border-top: 1px solid var(--line); color: #75736d; font-size: 9px; }
+
+    /* Cart drawer and product customization dialog */
+    .scrim { position: fixed; z-index: 29; inset: 0; visibility: hidden; background: rgba(0,0,0,.66); opacity: 0; transition: opacity .25s, visibility .25s; }
+    .scrim.visible { visibility: visible; opacity: 1; }
+    .drawer { position: fixed; z-index: 30; top: 0; right: 0; display: flex; width: min(440px, 100%); height: 100dvh; flex-direction: column; padding: 24px; border-left: 1px solid var(--line); background: #151513; transform: translateX(102%); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+    .drawer-head h2 { margin: 0; font-family: var(--font-display); font-size: 24px; letter-spacing: -.04em; }
+    .icon-btn { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid var(--line); border-radius: 10px; background: transparent; cursor: pointer; }
+    .cart-items { display: grid; min-height: 0; align-content: start; gap: 12px; flex: 1; overflow-y: auto; padding: 18px 0; }
+    .empty-cart { display: grid; flex: 1; place-content: center; justify-items: center; color: var(--muted); text-align: center; }
+    .empty-cart strong { margin: 15px 0 7px; color: var(--paper); font-family: var(--font-display); font-size: 20px; }
+    .empty-cart p { margin: 0; font-size: 11px; }
+    .cart-item { display: grid; grid-template-columns: 76px 1fr auto; gap: 12px; align-items: center; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.025); }
+    .cart-item img { width: 76px; height: 70px; border-radius: 8px; object-fit: cover; }
+    .cart-item h3 { margin: 0 0 5px; font-family: var(--font-display); font-size: 12px; }
+    .cart-item p { margin: 0; color: var(--muted); font-size: 9px; line-height: 1.5; }
+    .cart-item-price { color: var(--amber); font-size: 11px; font-weight: 700; }
+    .qty-control { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+    .qty-control button { display: grid; width: 22px; height: 22px; place-items: center; border: 1px solid var(--line); border-radius: 6px; background: transparent; cursor: pointer; font-size: 12px; }
+    .qty-control span { min-width: 12px; color: var(--paper); font-size: 10px; text-align: center; }
+    .cart-footer { padding-top: 17px; border-top: 1px solid var(--line); }
+    .delivery-line { display: flex; justify-content: space-between; margin-bottom: 13px; color: var(--muted); font-size: 10px; }
+    .delivery-line strong { color: var(--lime); }
+    .promo-row { display: flex; gap: 7px; margin-bottom: 14px; }
+    .promo-row input { width: 100%; min-width: 0; min-height: 40px; padding: 0 11px; border: 1px solid var(--line); border-radius: 8px; background: rgba(255,255,255,.04); color: var(--paper); font-size: 10px; }
+    .promo-row button { padding: 0 13px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--paper); cursor: pointer; font-size: 10px; font-weight: 700; }
+    .promo-message { min-height: 13px; margin: -8px 0 10px; color: var(--lime); font-size: 9px; }
+    .totals { display: grid; gap: 8px; margin-bottom: 14px; }
+    .total-row { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; }
+    .total-row.grand { padding-top: 10px; border-top: 1px solid var(--line); color: var(--paper); font-size: 14px; font-weight: 700; }
+    .checkout { width: 100%; }
+    .share-cart { width:100%; min-height:38px; margin-bottom:12px; border:1px solid var(--line); border-radius:8px; background:transparent; cursor:pointer; font-size:10px; }
+    .recommendations { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:12px; }
+    .recommendation { min-height:48px; padding:7px; border:1px solid var(--line); border-radius:8px; background:rgba(255,255,255,.025); cursor:pointer; font-size:9px; line-height:1.35; }
+    .recommendation strong { display:block; color:var(--amber); }
+    .account-tabs { display:flex; gap:8px; margin-bottom:16px; }.account-tabs .option { flex:1; }
+    #savedAddresses,#orderHistory { display:grid; gap:8px; margin:12px 0; }.account-record { padding:10px; border:1px solid var(--line); border-radius:8px; font-size:11px; }
+    .drawer.open::after { position:absolute; right:18%; bottom:130px; width:4px; height:4px; border-radius:50%; background:var(--amber); box-shadow:35px 20px 0 rgba(255,178,62,.6),72px -12px 0 rgba(255,100,45,.5),118px 38px 0 rgba(255,178,62,.45),170px 8px 0 rgba(255,100,45,.4); content:""; pointer-events:none; animation:drawer-embers 2.4s ease-in-out infinite; }
+    @keyframes drawer-embers { 0% { opacity:0; transform:translateY(18px) scale(.5); } 35% { opacity:.9; } 100% { opacity:0; transform:translateY(-70px) scale(.2); } }
+    .tracking-dialog { width:min(680px,100%); }
+    .tracking-ref { color:var(--muted); text-align:center; }
+    .tracking-ref strong { color:var(--amber); }
+    .order-track { position:relative; display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:28px 0 22px; }
+    .order-track::before { position:absolute; z-index:0; top:18px; right:12.5%; left:12.5%; height:2px; background:var(--line); content:""; }
+    .track-step { position:relative; z-index:1; display:grid; justify-items:center; gap:7px; color:#77766f; text-align:center; }
+    .track-dot { display:grid; width:38px; height:38px; place-items:center; border:1px solid var(--line); border-radius:50%; background:#1a1a17; color:#77766f; font-size:11px; }
+    .track-step strong { font-size:11px; }.track-step small { font-size:9px; }
+    .track-step.active .track-dot { border-color:var(--orange); background:var(--orange); box-shadow:0 0 24px rgba(255,100,45,.34); color:#17120f; }
+    .track-step.active strong { color:var(--paper); }.track-step.complete .track-dot { border-color:var(--lime); background:var(--lime); color:#17120f; }
+    .track-step.cancelled .track-dot { border-color:#ff9878; background:#7d3424; color:#fff; }
+    .tracking-message { min-height:44px; padding:13px; border:1px solid var(--line); border-radius:10px; background:rgba(255,255,255,.025); color:var(--muted); font-size:11px; text-align:center; }
+    .dialog-wrap { position: fixed; z-index: 40; inset: 0; display: grid; visibility: hidden; place-items: center; padding: 18px; background: rgba(0,0,0,.72); opacity: 0; transition: .2s; }
+    .dialog-wrap.open { visibility: visible; opacity: 1; }
+    .dialog { position: relative; width: min(480px,100%); padding: 25px; border: 1px solid var(--line); border-radius: 18px; background: #1a1a17; transform: translateY(10px) scale(.98); transition: .2s; }
+    .dialog-wrap.open .dialog { transform: translateY(0) scale(1); }
+    .dialog-top { display: flex; justify-content: space-between; gap: 15px; align-items: start; }
+    .dialog h2 { margin: 0; font-family: var(--font-display); font-size: 23px; letter-spacing: -.04em; }
+    .dialog > p { margin: 9px 0 20px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .dialog-options { display: grid; gap: 9px; margin-bottom: 20px; }
+    .dialog-option { display: flex; align-items: center; justify-content: space-between; min-height: 43px; padding: 0 12px; border: 1px solid var(--line); border-radius: 9px; color: #cbc8bf; font-size: 11px; }
+    .dialog-option label { display: flex; align-items: center; gap: 9px; cursor: pointer; }
+    .dialog-option input { accent-color: var(--orange); }
+    .checkout-form { display: grid; gap: 12px; }
+    .checkout-form label { display: grid; gap: 6px; color: #d9d6cd; font-size: 11px; font-weight: 600; }
+    .checkout-form input, .checkout-form textarea { width: 100%; min-height: 42px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 9px; background: rgba(255,255,255,.04); color: var(--paper); font: inherit; font-size: 12px; }
+    .checkout-form textarea { min-height: 78px; resize: vertical; }
+    .checkout-form .button { width: 100%; margin-top: 4px; }
+    .checkout-privacy { margin: 0 !important; color: var(--muted); font-size: 10px !important; }
+    .checkout-error { min-height: 16px; margin: 0; color: #ff9878; font-size: 10px; }
+    .honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+    .dialog-footer { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+    .dialog-price { color: var(--amber); font-family: var(--font-display); font-size: 22px; font-weight: 700; }
+    .toast { position: fixed; z-index: 60; right: 22px; bottom: 22px; display: flex; align-items: center; gap: 10px; max-width: min(360px,calc(100% - 44px)); padding: 13px 16px; border: 1px solid rgba(184,215,114,.28); border-radius: 12px; background: rgba(25,29,20,.96); box-shadow: 0 12px 35px rgba(0,0,0,.35); color: var(--paper); font-size: 11px; opacity: 0; pointer-events: none; transform: translateY(12px); transition: .25s; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 960px) {
+      .nav-links { gap: 14px; }
+      .nav-links a:nth-last-child(-n+2) { display: none; }
+      .hero { min-height: 680px; }
+      .hero-grid { grid-template-columns: 1fr .9fr; }
+      .hero-art { min-height: 400px; }
+      .build-grid { gap: 38px; }
+      .menu-grid { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 700px) {
+      .wrap { width: min(var(--max),calc(100% - 34px)); }
+      .section { padding: 78px 0; }
+      .section-head { display: block; margin-bottom: 29px; }
+      .section-head p { margin-top: 14px; }
+      .nav-shell { top: 9px; padding-inline: 10px; }
+      .nav { min-height: 58px; padding-inline: 12px; }
+      .brand { font-size: 12px; }
+      .brand-mark { width: 31px; height: 31px; }
+      .nav-links { position: absolute; top: calc(100% + 8px); right: 10px; left: 10px; display: none; align-items: stretch; gap: 0; padding: 8px 15px; border: 1px solid var(--line); border-radius: 14px; background: rgba(20,20,18,.97); }
+      .nav-links.open { display: grid; }
+      .nav-links a, .nav-links a:nth-last-child(-n+2) { display: block; padding: 12px 4px; border-bottom: 1px solid rgba(255,255,255,.07); }
+      .nav-links a:last-child { border-bottom: 0; }
+      .menu-toggle { display: grid; }
+      .cart-trigger { min-height: 39px; gap: 7px; padding-inline: 10px; }
+      .cart-label { display: none; }
+      .hero { min-height: auto; padding: 130px 0 76px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 3px; }
+      .hero-copy { padding: 5px 0 0; }
+      .hero h1 { max-width: 520px; font-size: clamp(54px,14vw,78px); }
+      .hero-copy > p { max-width: 400px; font-size: 13px; }
+      .hero-proof { margin-top: 27px; }
+      .hero-art { min-height: 340px; margin-top: 1px; }
+      .hero-photo { width: min(86%,430px); }
+      .tag-top { top: 4%; right: 2%; }
+      .tag-bottom { bottom: 4%; left: 1%; }
+      .hero-scroll { display: none; }
+      .menu-grid { gap: 11px; }
+      .card-content { padding: 13px; }
+      .card-title-row h3 { font-size: 15px; }
+      .card-desc { min-height: 52px; font-size: 10px; }
+      .card-meta { align-items: start; flex-direction: column; gap: 7px; }
+      .card-image img { aspect-ratio: 1.08; }
+      .build-grid, .craft-grid { grid-template-columns: 1fr; gap: 30px; }
+      .build-preview { min-height: 350px; }
+      .builder-row { align-items: start; flex-direction: column; gap: 10px; }
+      .option-group { justify-content: start; }
+      .deal-card { grid-template-columns: 1fr; gap: 5px; padding: 30px 24px; }
+      .deal-visual { position: absolute; right: -35px; bottom: -55px; opacity: .28; }
+      .deal-visual img { width: 245px; }
+      .deal-copy { z-index: 2; }
+      .deal-copy h2 { max-width: 420px; }
+      .review-grid { grid-template-columns: 1fr; }
+      .review-card blockquote { min-height: auto; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 35px 20px; }
+      .footer-brand { grid-column: 1 / -1; }
+      .footer-news { grid-column: 1 / -1; }
+      .footer-bottom { flex-direction: column; }
+    }
+    @media (max-width: 380px) {
+      .menu-grid { grid-template-columns: 1fr; }
+      .card-image img { aspect-ratio: 1.45; }
+      .card-desc { min-height: auto; }
+      .language-toggle { width: 38px; min-height: 36px; padding: 0; overflow: hidden; font-size: 0; }
+      .language-toggle::after { content: attr(data-short-label); font-size: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav-shell">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Flame and Craft home">
+        <span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M13.5 2.5c.6 4.4-3 5.1-2 8.2.5 1.5 1.8 1.7 2.5.4.6-1.1.4-2 .4-2 3.1 2 4.9 4.7 4.2 8-.6 3.1-3.3 5.2-6.8 5.2-4.2 0-7.3-2.8-7.3-6.7 0-3.1 1.8-5.6 5.1-8.3-.2 2.8.3 3.4 1 3.6 1.2-1.5 2.1-4.2 2.9-8.4Z" fill="currentColor"/></svg></span>
+        FLAME <span style="color:var(--orange)">&</span> CRAFT
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#menu">Menu</a><a href="#deals">Combos</a><a href="#craft">Our Story</a>
+        <a href="#builder">Build a Burger</a><a href="#reviews">Reviews</a><a href="#locations">Locations</a>
+      </div>
+      <div class="nav-actions">
+        <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch language to English">English</button>
+        <button class="language-toggle" id="accountButton" type="button" aria-label="Customer account">حساب من</button>
+        <button class="cart-trigger" id="openCart" aria-label="Open cart">
+          <span class="cart-flame-trail" aria-hidden="true"></span>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 3h2l2.2 12.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.5L22 8H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg>
+          <span class="cart-label">Your cart</span><span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Fast food. Slow-crafted.</span>
+          <h1 class="display">A little fire.<br>A lot of <span class="accent">flavor.</span></h1>
+          <p>We took the food you love and gave it the care it deserves. Real ingredients, serious heat, zero shortcuts.</p>
+          <div class="hero-actions">
+            <a class="button" href="#menu">Order now — hot & fast <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="#craft"><span aria-hidden="true">▶</span> Meet your new favorite</a>
+          </div>
+          <div class="hero-proof">
+            <div class="avatar-stack" aria-hidden="true"><span class="avatar">J</span><span class="avatar">M</span><span class="avatar">A</span></div>
+            <div><span class="stars">★★★★★</span><br>4.9 from 2,400+ hungry humans</div>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Flame-grilled signature burger">
+          <div class="hero-photo"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1100&q=85" alt="Juicy double cheeseburger with fresh lettuce and tomato"></div>
+          <div class="float-tag tag-top"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3m0 12v3M4.2 7.2l2.1 2.1m11.4 5.4 2.1 2.1M3 12h3m12 0h3M4.2 16.8l2.1-2.1m11.4-5.4 2.1-2.1"/></svg> Flame-kissed, never rushed</div>
+          <div class="float-tag tag-bottom"><span style="color:var(--lime)">✦</span> 100% real Angus beef</div>
+        </div>
+      </div>
+      <div class="hero-scroll"><span class="scroll-line"></span> Scroll for the good stuff</div>
+    </section>
+
+    <div class="ticker" aria-label="Our ingredients">
+      <div class="ticker-track" aria-hidden="true">
+        <span>Fresh off the grill</span><b>✳</b><span>Never frozen beef</span><b>✳</b><span>Made with a little more love</span><b>✳</b><span>Good food, good mood</span><b>✳</b><span>Fresh off the grill</span><b>✳</b><span>Never frozen beef</span><b>✳</b><span>Made with a little more love</span><b>✳</b><span>Good food, good mood</span><b>✳</b>
+      </div>
+    </div>
+
+    <section class="section menu-section" id="menu">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="eyebrow">The good stuff</span><h2 class="display">Made to make<br>your day.</h2></div>
+          <p>Big flavor, better ingredients, and just enough napkins. Pick your craving.</p>
+        </div>
+        <div class="filters" id="filters" role="tablist" aria-label="Filter menu">
+          <button class="filter-btn active" data-category="All" role="tab" aria-selected="true">Everything</button>
+          <button class="filter-btn" data-category="Burgers" role="tab" aria-selected="false">Smashed burgers</button>
+          <button class="filter-btn" data-category="Chicken" role="tab" aria-selected="false">Crispy chicken</button>
+          <button class="filter-btn" data-category="Fries" role="tab" aria-selected="false">Loaded fries</button>
+          <button class="filter-btn" data-category="Shakes" role="tab" aria-selected="false">Shakes & sweets</button>
+          <button class="filter-btn" data-category="Salads" role="tab" aria-selected="false">Salads</button>
+          <button class="filter-btn" data-category="Sides" role="tab" aria-selected="false">Sides</button>
+          <button class="filter-btn" data-category="Drinks" role="tab" aria-selected="false">Drinks</button>
+        </div>
+        <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
+        <p class="menu-note">* Prices and menu items are sample content. Allergens are listed for illustration.</p>
+      </div>
+    </section>
+
+    <section class="section build-section" id="builder">
+      <div class="wrap build-grid">
+        <div class="build-copy">
+          <span class="eyebrow">Your rules, your burger</span>
+          <h2 class="display">The best burger is <span style="color:var(--lime)">your</span> burger.</h2>
+          <p>Start with the good stuff, then make it yours. Extra cheese? Obviously. Two patties? We like your style.</p>
+          <div class="build-preview" aria-label="Live burger preview">
+            <span class="build-label label-left">Fresh brioche</span>
+            <div class="build-burger" id="buildBurger" aria-label="Live burger preview">
+              <div class="bun-top"></div><div class="lettuce"></div><div class="cheese"></div>
+              <div class="patty-stack" id="pattyStack"><div class="patty"></div></div>
+              <div class="builder-toppings" id="builderToppings"></div><div class="sauce"></div><div class="bun-bottom"></div>
+            </div>
+            <span class="build-label label-right">House-made sauce</span>
+          </div>
+        </div>
+        <div>
+          <span class="eyebrow">Make it yours</span>
+          <div class="builder-controls" style="margin-top:22px">
+            <div class="builder-row"><label>Bun</label><div class="option-group" data-group="bun"><button class="option selected" data-value="Brioche" data-price="0">Brioche</button><button class="option" data-value="Potato bun" data-price=".5">Potato bun +$0.50</button></div></div>
+            <div class="builder-row"><label>Patty count</label><div class="option-group" data-group="patty"><button class="option selected" data-value="Single" data-price="0">Single</button><button class="option" data-value="Double" data-price="4">Double +$4</button><button class="option" data-value="Triple" data-price="8">Triple +$8</button></div></div>
+            <div class="builder-row"><label>Cheese</label><div class="option-group" data-group="cheese"><button class="option selected" data-value="American" data-price="0">American</button><button class="option" data-value="Smoked cheddar" data-price=".75">Smoked cheddar +$0.75</button><button class="option" data-value="No cheese" data-price="0">No cheese</button></div></div>
+            <div class="builder-row"><label>Extra toppings</label><div class="option-group" data-group="topping"><button class="option" data-value="Pickled jalapeños" data-price=".75">Jalapeños +$0.75</button><button class="option" data-value="Crispy onions" data-price="1">Crispy onions +$1</button></div></div>
+            <div class="builder-row"><label>House sauce</label><div class="option-group" data-group="sauce"><button class="option selected" data-value="Flame sauce" data-price="0">Flame sauce</button><button class="option" data-value="Green goddess" data-price="0">Green goddess</button><button class="option" data-value="No sauce" data-price="0">No sauce</button></div></div>
+            <div class="builder-footer"><div class="builder-total"><small>Your creation</small><strong id="buildPrice">$12.00</strong></div><button class="button" id="addCustom">Add your burger <span aria-hidden="true">↗</span></button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="deal-section" id="deals">
+      <div class="wrap">
+        <div class="deal-card">
+          <div class="deal-copy">
+            <span class="eyebrow">The lunch rush just got lucky</span>
+            <h2 class="display">The midday<br>melt-down.</h2>
+            <p>Any smash burger, crispy fries, and a house lemonade. Your 2pm meeting can wait.</p>
+            <div class="countdown" aria-label="Offer ends in"><span id="hours">04</span>:<span id="minutes">32</span>:<span id="seconds">18</span></div>
+            <button class="button" id="addCombo">Get the combo — $16</button>
+          </div>
+          <div class="deal-visual"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=750&q=80" alt="Signature burger and fries combo"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section craft-section" id="craft">
+      <div class="wrap craft-grid">
+        <div class="craft-photo"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&q=85" alt="Fresh ingredients being flame grilled in the kitchen"><div class="photo-caption"><span class="play-icon">▶</span> A peek behind the pass <span style="color:#aaa">(0:38)</span></div></div>
+        <div class="craft-copy">
+          <span class="eyebrow">Good things take a little care</span>
+          <h2 class="display">Fast food.<br><span style="color:var(--orange)">Not fast</span> food.</h2>
+          <p>We believe the best meals start long before the grill gets hot. Good farms, good people, and ingredients we can actually pronounce.</p>
+          <div class="craft-points">
+            <div class="craft-point"><span class="point-icon">✳</span><div><strong>Raised right. Smashed fresh.</strong><span>100% Angus beef, never frozen. Every patty hits the grill to order.</span></div></div>
+            <div class="craft-point"><span class="point-icon">⌁</span><div><strong>Baked when the sun comes up.</strong><span>Our brioche buns are made fresh every morning by our neighborhood bakery.</span></div></div>
+            <div class="craft-point"><span class="point-icon">♡</span><div><strong>Local tastes better.</strong><span>Seasonal produce from farms within 150 miles of our kitchens.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reviews-section" id="reviews">
+      <div class="wrap">
+        <div class="section-head"><div><span class="eyebrow">Don't take our word for it</span><h2 class="display">The people<br>have spoken.</h2></div><p>Real humans. Real cravings. A suspicious number of mentions of the fries.</p></div>
+        <div class="review-grid">
+          <article class="review-card"><div class="review-stars">★★★★★</div><blockquote>“That first bite was a full-on main character moment. The crispy edges are unreal.”</blockquote><div class="review-author"><span class="avatar">S</span><span><strong>Sam R.</strong><br>Local legend</span><span class="verified">✓ VERIFIED</span></div></article>
+          <article class="review-card"><div class="review-stars">★★★★★</div><blockquote>“I ordered the fries for the table. There was no table. I ate them in my car.”</blockquote><div class="review-author"><span class="avatar">T</span><span><strong>Taylor M.</strong><br>Fry enthusiast</span><span class="verified">✓ VERIFIED</span></div></article>
+          <article class="review-card"><div class="review-stars">★★★★★</div><blockquote>“Finally, a burger that tastes like someone actually cared about making it.”</blockquote><div class="review-author"><span class="avatar">J</span><span><strong>Jordan L.</strong><br>Regular since day one</span><span class="verified">✓ VERIFIED</span></div></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="locations">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M13.5 2.5c.6 4.4-3 5.1-2 8.2.5 1.5 1.8 1.7 2.5.4.6-1.1.4-2 .4-2 3.1 2 4.9 4.7 4.2 8-.6 3.1-3.3 5.2-6.8 5.2-4.2 0-7.3-2.8-7.3-6.7 0-3.1 1.8-5.6 5.1-8.3-.2 2.8.3 3.4 1 3.6 1.2-1.5 2.1-4.2 2.9-8.4Z" fill="currentColor"/></svg></span> FLAME <span style="color:var(--orange)">&</span> CRAFT</a>
+          <p>Good food, good people, no compromises. Come hungry. Leave happy. Come back tomorrow.</p>
+          <div class="socials"><a href="#locations" aria-label="Instagram">ig</a><a href="#locations" aria-label="TikTok">tk</a><a href="#locations" aria-label="Facebook">fb</a></div>
+        </div>
+        <div><h3>Come find us</h3><div class="footer-links"><a href="#locations">📍 128 Market Street, Brooklyn, NY</a><a href="#locations">📍 42 Orchard Ave, Manhattan, NY</a><a href="tel:+12125550148">☎ (212) 555-0148</a><span>Every day · 11am – 11pm</span></div></div>
+        <div class="footer-news"><h3>A little good news?</h3><p class="footer-note">New drops, secret menu items, and the occasional free fries. No spam, ever.</p><form class="newsletter" id="newsletter"><input id="email" type="email" placeholder="Your email address" aria-label="Your email address" required><button type="submit" aria-label="Subscribe"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button></form><div class="form-message" id="formMessage" aria-live="polite"></div></div>
+      </div>
+      <div class="footer-bottom"><span>© 2025 FLAME & CRAFT. Made with a little fire.</span><span>Privacy · Accessibility · Allergens? Just ask us.</span></div>
+    </div>
+  </footer>
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="cartDrawer" aria-label="Shopping cart" aria-modal="true" role="dialog">
+    <div class="drawer-head"><h2>Your bag <span style="color:var(--muted);font-size:13px" id="drawerItemCount">(0 items)</span></h2><button class="icon-btn" id="closeCart" aria-label="Close cart">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter" hidden>
+      <div class="delivery-line"><span>Estimated delivery</span><strong>🔥 Ready in 22 mins</strong></div>
+      <div class="recommendations" id="cartRecommendations"></div>
+      <div class="promo-row"><input id="promoCode" type="text" placeholder="Promo code"><button id="applyPromo">Apply</button></div>
+      <button class="share-cart" id="shareCart" type="button">اشتراک‌گذاری سبد</button>
+      <p class="promo-message" id="promoMessage" aria-live="polite"></p>
+      <div class="totals" id="cartTotals"></div>
+      <button class="button checkout" id="checkout">Continue to checkout <span aria-hidden="true">↗</span></button>
+    </div>
+  </aside>
+  <div class="dialog-wrap" id="customDialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+    <div class="dialog">
+      <div class="dialog-top"><h2 id="dialogTitle">Make it your own</h2><button class="icon-btn" id="closeDialog" aria-label="Close customization">×</button></div>
+      <p id="dialogDescription"></p>
+      <div class="dialog-options" id="dialogOptions"></div>
+      <div class="dialog-footer"><strong class="dialog-price" id="dialogPrice"></strong><button class="button" id="dialogAdd">Add to bag</button></div>
+    </div>
+  </div>
+  <div class="dialog-wrap" id="checkoutDialog" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="dialog">
+      <div class="dialog-top"><h2 id="checkoutTitle">Checkout details</h2><button class="icon-btn" id="closeCheckout" type="button" aria-label="Close checkout">×</button></div>
+      <p class="checkout-privacy">To place and deliver your order, your name, phone number, and address will be sent to the restaurant and stored on its server.</p>
+      <form class="checkout-form" id="checkoutForm">
+        <label for="customerName">Full name<input id="customerName" name="name" autocomplete="name" maxlength="100" required></label>
+        <label for="customerPhone">Phone number<input id="customerPhone" name="phone" type="tel" autocomplete="tel" maxlength="24" required></label>
+        <label for="customerAddress">Delivery address<textarea id="customerAddress" name="address" autocomplete="street-address" maxlength="500" required></textarea></label>
+        <label for="deliveryMode">Delivery time<select id="deliveryMode" name="deliveryMode"><option value="asap">سریع‌ترین زمان</option><option value="scheduled">انتخاب زمان تحویل</option></select></label>
+        <label for="scheduledAt" id="scheduledField" hidden>Scheduled time<input id="scheduledAt" name="scheduledAt" type="datetime-local"></label>
+        <label class="honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <p class="checkout-error" id="checkoutError" role="alert" aria-live="polite"></p>
+        <button class="button" id="placeOrder" type="submit">Submit order</button>
+      </form>
+    </div>
+  </div>
+  <div class="dialog-wrap" id="trackingDialog" role="dialog" aria-modal="true" aria-labelledby="trackingTitle">
+    <div class="dialog tracking-dialog">
+      <div class="dialog-top"><h2 id="trackingTitle">Your fire is on the way</h2><button class="icon-btn" id="closeTracking" type="button" aria-label="Close order tracking">×</button></div>
+      <p class="tracking-ref">سفارش <strong id="trackingReference"></strong></p>
+      <div class="order-track" id="orderTrack" aria-label="Order status">
+        <div class="track-step active" data-status="pending"><span class="track-dot">✓</span><strong>Received</strong><small>ثبت شد</small></div>
+        <div class="track-step" data-status="preparing"><span class="track-dot">2</span><strong>Preparing</strong><small>روی گریل</small></div>
+        <div class="track-step" data-status="dispatched"><span class="track-dot">3</span><strong>On the way</strong><small>در مسیر</small></div>
+        <div class="track-step" data-status="delivered"><span class="track-dot">4</span><strong>Delivered</strong><small>تحویل داده شد</small></div>
+      </div>
+      <div class="tracking-message" id="trackingMessage">The kitchen has received your order.</div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"><span style="color:var(--lime)">✓</span><span id="toastText">Added to your bag</span></div>
+
+  <script>
+    // The menu data is deliberately kept separate from rendering so the filters and cart share one source.
+    const $ = (selector, root=document) => root.querySelector(selector);
+    const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
+    const translations = {
+      "Main navigation": "پیمایش اصلی",
+      "Juicy double cheeseburger with fresh lettuce and tomato": "چیزبرگر دوبل آبدار با کاهو و گوجه‌فرنگی تازه",
+      "FLAME & CRAFT — A little fire. A lot of flavor.": "فِلِیم اَند کرافت — کمی آتش، کلی طعم.",
+      "FLAME & CRAFT — elevated street food, made fresh and delivered hot.": "فِلِیم اَند کرافت؛ غذای خیابانی متفاوت، تازه و داغ.",
+      "Switch language to English": "تغییر زبان به انگلیسی",
+      "Switch language to Persian": "تغییر زبان به فارسی",
+      "Menu": "منو",
+      "Combos": "پیشنهادهای ویژه",
+      "Our Story": "داستان ما",
+      "Build a Burger": "برگر خودت را بساز",
+      "Reviews": "نظر مشتریان",
+      "Locations": "نشانی ما",
+      "Your cart": "سبد خرید",
+      "Open cart": "باز کردن سبد خرید",
+      "Toggle navigation": "باز و بسته کردن پیمایش",
+      "Flame and Craft home": "صفحهٔ اصلی فلیم اَند کرافت",
+      "Fast food. Slow-crafted.": "فست‌فود، باحوصله و دست‌ساز.",
+      "A little fire.": "کمی آتش.",
+      "A lot of": "کلی",
+      "flavor.": "طعم.",
+      "We took the food you love and gave it the care it deserves. Real ingredients, serious heat, zero shortcuts.": "غذایی را که دوست دارید با دقتی درخور آماده کرده‌ایم؛ مواد اولیهٔ واقعی، طعمی آتشین و بدون هیچ میان‌بُری.",
+      "Order now — hot & fast": "همین حالا سفارش بده",
+      "Meet your new favorite": "با محبوب تازه‌ات آشنا شو",
+      "4.9 from 2,400+ hungry humans": "امتیاز ۴٫۹ از بیش از ۲۴۰۰ مشتری خوش‌اشتها",
+      "Flame-kissed, never rushed": "با عطر آتش، بدون عجله",
+      "100% real Angus beef": "۱۰۰٪ گوشت واقعی آنگوس",
+      "Scroll for the good stuff": "برای دیدن چیزهای خوشمزه پایین برو",
+      "Our ingredients": "مواد اولیهٔ ما",
+      "Fresh off the grill": "تازه از روی گریل",
+      "Never frozen beef": "گوشت هرگز منجمدنشده",
+      "Made with a little more love": "با کمی عشق بیشتر",
+      "Good food, good mood": "غذای خوب، حال خوب",
+      "The good stuff": "خوشمزه‌های واقعی",
+      "Made to make": "برای ساختن",
+      "your day.": "روزت.",
+      "Big flavor, better ingredients, and just enough napkins. Pick your craving.": "طعم عالی، مواد اولیهٔ بهتر و دستمال به‌اندازه. هوس امروزت را انتخاب کن.",
+      "Filter menu": "دسته‌بندی منو",
+      "Everything": "همه",
+      "Smashed burgers": "برگرهای اسمش",
+      "Crispy chicken": "مرغ سوخاری ترد",
+      "Loaded fries": "سیب‌زمینی‌های ویژه",
+      "Shakes & sweets": "میلک‌شیک و دسر",
+      "Salads": "سالاد",
+      "Sides": "پیش‌غذا",
+      "Drinks": "نوشیدنی",
+      "* Prices and menu items are sample content. Allergens are listed for illustration.": "* قیمت‌ها و آیتم‌های منو نمونه هستند. آلرژن‌ها صرفاً جهت نمایش فهرست شده‌اند.",
+      "Your rules, your burger": "قانون تو، برگر تو",
+      "The best burger is": "بهترین برگر،",
+      "your": "همان",
+      "burger.": "برگر توست.",
+      "Start with the good stuff, then make it yours. Extra cheese? Obviously. Two patties? We like your style.": "از مواد اولیهٔ عالی شروع کن و بعد برگر خودت را بساز. پنیر اضافه؟ معلومه! دو تکه گوشت؟ سلیقه‌ات را دوست داریم.",
+      "Live burger preview": "پیش‌نمایش زندهٔ برگر",
+      "Fresh brioche": "نان بریوش تازه",
+      "House-made sauce": "سس دست‌ساز",
+      "Make it yours": "برگر خودت را بساز",
+      "Bun": "نان",
+      "Brioche": "بریوش",
+      "Potato bun": "نان سیب‌زمینی",
+      "Potato bun +$0.50": "نان سیب‌زمینی +۰٫۵۰ دلار",
+      "Patty count": "تعداد گوشت",
+      "Single": "تک",
+      "Double": "دوبل",
+      "Double +$4": "دوبل +۴ دلار",
+      "Triple": "سه‌لایه",
+      "Triple +$8": "سه‌لایه +۸ دلار",
+      "Cheese": "پنیر",
+      "American": "آمریکن",
+      "Smoked cheddar": "چدار دودی",
+      "Smoked cheddar +$0.75": "چدار دودی +۰٫۷۵ دلار",
+      "No cheese": "بدون پنیر",
+      "Extra toppings": "مخلفات اضافه",
+      "Jalapeños +$0.75": "هالوپینو +۰٫۷۵ دلار",
+      "Crispy onions": "پیاز ترد",
+      "Crispy onions +$1": "پیاز ترد +۱ دلار",
+      "House sauce": "سس مخصوص",
+      "Flame sauce": "سس فلیم",
+      "Green goddess": "سس گرین گادس",
+      "No sauce": "بدون سس",
+      "Your creation": "ترکیب دلخواه تو",
+      "Add your burger": "اضافه‌کردن برگر تو",
+      "The lunch rush just got lucky": "وقت ناهار، خوشمزه‌تر شد",
+      "The midday": "پیشنهاد ویژهٔ",
+      "melt-down.": "وسط روز.",
+      "Any smash burger, crispy fries, and a house lemonade. Your 2pm meeting can wait.": "یک برگر اسمش، سیب‌زمینی ترد و لیموناد مخصوص. جلسهٔ ساعت ۲ می‌تواند صبر کند!",
+      "Offer ends in": "زمان باقی‌مانده تا پایان پیشنهاد",
+      "Get the combo — $16": "سفارش پکیج — ۱۶ دلار",
+      "Signature burger and fries combo": "پکیج برگر مخصوص و سیب‌زمینی",
+      "Fresh ingredients being flame grilled in the kitchen": "مواد اولیهٔ تازه در حال گریل‌شدن در آشپزخانه",
+      "A peek behind the pass": "نگاهی به پشت صحنه",
+      "Good things take a little care": "چیزهای خوب، کمی مراقبت می‌خواهند",
+      "Fast food.": "فست‌فود.",
+      "Not fast": "نه با عجله",
+      "food.": " و بی‌کیفیت.",
+      "We believe the best meals start long before the grill gets hot. Good farms, good people, and ingredients we can actually pronounce.": "بهترین غذاها خیلی پیش از داغ‌شدن گریل شروع می‌شوند؛ با مزرعه‌های خوب، آدم‌های خوب و موادی که اسمشان را می‌دانیم.",
+      "Raised right. Smashed fresh.": "درست پرورش‌یافته، تازه گریل‌شده.",
+      "100% Angus beef, never frozen. Every patty hits the grill to order.": "گوشت آنگوس ۱۰۰٪ و هرگز منجمدنشده؛ هر برگر تازه و پس از سفارش روی گریل می‌رود.",
+      "Baked when the sun comes up.": "هر روز صبح تازه پخته می‌شود.",
+      "Our brioche buns are made fresh every morning by our neighborhood bakery.": "نان‌های بریوش ما هر روز صبح در نانوایی محله تازه پخته می‌شوند.",
+      "Local tastes better.": "محلی، خوش‌طعم‌تر است.",
+      "Seasonal produce from farms within 150 miles of our kitchens.": "محصولات فصلی از مزرعه‌های نزدیک آشپزخانهٔ ما.",
+      "Don't take our word for it": "خودمان نمی‌گوییم؛ مشتری‌ها می‌گویند",
+      "The people": "مشتری‌ها",
+      "have spoken.": "نظرشان را گفته‌اند.",
+      "Real humans. Real cravings. A suspicious number of mentions of the fries.": "آدم‌های واقعی، هوس‌های واقعی و تعداد عجیبی تعریف از سیب‌زمینی‌ها!",
+      "That first bite was a full-on main character moment. The crispy edges are unreal.": "اولین گاز، صحنهٔ درخشش قهرمان داستان بود! لبه‌های تردش باورنکردنی‌اند.",
+      "I ordered the fries for the table. There was no table. I ate them in my car.": "سیب‌زمینی را برای همه سفارش دادم؛ اما خبری از همه نبود. توی ماشین تنهایی خوردمش!",
+      "Finally, a burger that tastes like someone actually cared about making it.": "بالاخره برگری که معلوم است با عشق و دقت درست شده.",
+      "Local legend": "مشتری قدیمی محله",
+      "Fry enthusiast": "طرفدار پروپاقرص سیب‌زمینی",
+      "Regular since day one": "از روز اول مشتری ماست",
+      "VERIFIED": "تأییدشده",
+      "Good food, good people, no compromises. Come hungry. Leave happy. Come back tomorrow.": "غذای خوب، آدم‌های خوب و بدون مصالحه. گرسنه بیا، خوشحال برو و فردا برگرد.",
+      "Come find us": "به ما سر بزن",
+      "Every day · 11am – 11pm": "همه‌روزه · ۱۱ صبح تا ۱۱ شب",
+      "A little good news?": "کمی خبر خوب؟",
+      "New drops, secret menu items, and the occasional free fries. No spam, ever.": "محصولات تازه، آیتم‌های مخفی منو و گاهی سیب‌زمینی رایگان؛ بدون پیام اضافه.",
+      "Your email address": "نشانی ایمیل شما",
+      "Subscribe": "عضویت در خبرنامه",
+      "© 2025 FLAME & CRAFT. Made with a little fire.": "© ۲۰۲۵ فلیم اَند کرافت. ساخته‌شده با کمی آتش.",
+      "Privacy · Accessibility · Allergens? Just ask us.": "حریم خصوصی · دسترس‌پذیری · حساسیت غذایی؟ از ما بپرسید.",
+      "Shopping cart": "سبد خرید",
+      "Your bag": "سبد خرید",
+      "Close cart": "بستن سبد خرید",
+      "Estimated delivery": "زمان تقریبی آماده‌شدن",
+      "🔥 Ready in 22 mins": "🔥 آماده در ۲۲ دقیقه",
+      "Promo code": "کد تخفیف",
+      "Apply": "اعمال",
+      "Continue to checkout": "ادامه و پرداخت",
+      "Make it your own": "طبق سلیقهٔ خودت بساز",
+      "Close customization": "بستن تنظیمات",
+      "Add to bag": "افزودن به سبد",
+      "Added to your bag": "به سبد خرید اضافه شد",
+      "Checkout details": "اطلاعات ارسال سفارش",
+      "Close checkout": "بستن فرم سفارش",
+      "To place and deliver your order, your name, phone number, and address will be sent to the restaurant and stored on its server.": "برای ثبت و تحویل سفارش، نام، شماره تماس و نشانی شما به رستوران ارسال و در سرور آن ذخیره می‌شود.",
+      "Full name": "نام و نام خانوادگی",
+      "Phone number": "شماره تماس",
+      "Delivery address": "نشانی تحویل",
+      "Submit order": "ثبت سفارش",
+      "Order placed successfully. Reference": "سفارش ثبت شد. کد پیگیری",
+      "We could not submit your order. Please try again.": "ثبت سفارش انجام نشد. لطفاً دوباره تلاش کنید.",
+      "Orders require the backend server. Start it with npm start, then open the site using the local URL printed in the terminal; do not open the HTML file directly.": "برای ثبت سفارش باید بک‌اند اجرا باشد. دستور npm start را اجرا کنید و سایت را با نشانی محلی که در ترمینال نمایش داده می‌شود باز کنید؛ فایل HTML را مستقیم باز نکنید.",
+      "Enter a valid name.": "نام واردشده معتبر نیست.",
+      "Enter a valid phone number.": "شماره تماس معتبر وارد کنید.",
+      "Enter a valid delivery address.": "نشانی تحویل معتبر وارد کنید.",
+      "Your cart is empty or contains too many items.": "سبد خرید خالی است یا تعداد آیتم‌ها بیش از حد مجاز است.",
+      "Invalid item quantity.": "تعداد یکی از آیتم‌ها معتبر نیست.",
+      "Invalid item options.": "گزینه‌های یکی از آیتم‌ها معتبر نیست.",
+      "Invalid combo options.": "گزینه‌های پکیج معتبر نیست.",
+      "Invalid custom burger options.": "گزینه‌های برگر سفارشی معتبر نیست.",
+      "Choose valid options for your custom burger.": "گزینه‌های معتبر برای برگر سفارشی انتخاب کنید.",
+      "An item in your cart is not available.": "یکی از آیتم‌های سبد خرید موجود نیست.",
+      "Invalid product options.": "گزینه‌های محصول معتبر نیست.",
+      "The order total exceeds the allowed limit.": "مبلغ سفارش از سقف مجاز بیشتر است.",
+      "Order submission is temporarily unavailable.": "ثبت سفارش موقتاً در دسترس نیست.",
+      "Fan favorite": "محبوب مشتری‌ها",
+      "A little heat": "کمی تند",
+      "Sweet heat": "تندی شیرین",
+      "All the crunch": "ترد و خوشمزه",
+      "Shareable-ish": "تقریباً مناسب برای اشتراک",
+      "A little fancy": "کمی خاص",
+      "Sweet finish": "پایان شیرین",
+      "Just baked": "تازه از فر",
+      "The original": "نسخهٔ اصیل",
+      "Smokehouse favorite": "محبوب دودی",
+      "Rich & savory": "غنی و خوش‌طعم",
+      "Big crunch": "ترد و پرحجم",
+      "Crispy favorite": "محبوب ترد",
+      "Hot & tangy": "تند و ترش",
+      "Fresh & filling": "تازه و کامل",
+      "Loaded comfort": "طعم دلچسب و پُرملات",
+      "Crisp & golden": "ترد و طلایی",
+      "Berry bright": "توت‌فرنگی تازه",
+      "Sweet & salty": "شیرین و نمکی",
+      "Extra indulgent": "لذت شکلاتی",
+      "Garden fresh": "تازه از باغ",
+      "A crisp classic": "کلاسیک و ترد",
+      "Golden side": "پیش‌غذای طلایی",
+      "Comfort food": "غذای دلچسب",
+      "Fresh squeezed": "آب‌گیری تازه",
+      "Cool & fruity": "خنک و میوه‌ای",
+      "The Double Smash": "دابل اسمش",
+      "Green Chile Crunch": "گرین چیلی کرانچ",
+      "Smokehouse BBQ": "برگر باربیکیو دودی",
+      "Mushroom Swiss Melt": "برگر قارچ و پنیر سوئیسی",
+      "Jalapeño Bacon Stack": "برگر بیکن و هالوپینو",
+      "Hot Honey Bird": "مرغ هات هانی",
+      "The Crispy Classic": "کلاسیک ترد",
+      "Golden Chicken Tenders": "استریپس مرغ طلایی",
+      "Buffalo Heat Sandwich": "ساندویچ مرغ بوفالو",
+      "Green Garden Chicken Wrap": "رپ مرغ و سبزیجات",
+      "Dirty Bird Fries": "سیب‌زمینی دِرتی بِرد",
+      "Truffle Parmesan Fries": "سیب‌زمینی ترافل و پارمزان",
+      "Chili Cheese Fries": "سیب‌زمینی چیلی و پنیر",
+      "Crispy Sweet Potato Fries": "سیب‌زمینی شیرین ترد",
+      "Brown Butter Shake": "میلک‌شیک کرهٔ قهوه‌ای",
+      "Skillet Cookie": "کوکی تابه‌ای",
+      "Strawberry Cloud Shake": "میلک‌شیک ابری توت‌فرنگی",
+      "Salted Caramel Shake": "میلک‌شیک کارامل نمکی",
+      "Warm Brownie Sundae": "ساندی براونی گرم",
+      "Market Garden Salad": "سالاد باغ بازار",
+      "Crispy Caesar Bowl": "کاسه سزار ترد",
+      "Buttermilk Onion Rings": "حلقه‌های پیاز باترمیلکی",
+      "Creamy Mac & Cheese": "مک‌اندچیز خامه‌ای",
+      "Fresh Pressed Lemonade": "لیموناد تازه",
+      "Peach Garden Iced Tea": "چای سرد هلو",
+      "The Classic Smash": "اسمش کلاسیک",
+      "Two crispy-edged Angus patties, melty American, pickles, Flame sauce.": "دو برگر آنگوس ترد، پنیر آمریکایی آب‌شده، خیارشور و سس فلیم.",
+      "Smash patty, roasted green chile, pepper jack, lime crema, crunch.": "برگر اسمش، فلفل سبز کبابی، پنیر پپر جک، کرم لیمو و تردی دلچسب.",
+      "Buttermilk-brined chicken, hot honey, cool slaw, toasted brioche.": "مرغ خوابانده‌شده در باترمیلک، عسل تند، سالاد کلم خنک و بریوش برشته.",
+      "Golden chicken, shredded lettuce, dill pickles, tangy house mayo.": "مرغ طلایی، کاهوی خردشده، خیارشور شوید و مایونز مخصوص.",
+      "Crispy fries, chopped chicken, queso, pickled jalapeños, ranch.": "سیب‌زمینی ترد، مرغ خردشده، سس پنیر، هالوپینوی ترشی و رنچ.",
+      "Hand-cut fries, truffle oil, shaved parmesan, fresh herbs.": "سیب‌زمینی دست‌بُر، روغن ترافل، پارمزان ورقه‌ای و سبزی تازه.",
+      "Vanilla bean ice cream, brown butter, salted cookie crumble.": "بستنی وانیلی، کرهٔ قهوه‌ای و خرده‌کوکی نمکی.",
+      "Warm chocolate chunk cookie, vanilla soft serve, sea salt.": "کوکی گرم با تکه‌های شکلات، بستنی وانیلی و نمک دریایی.",
+      "One perfect Angus patty, American cheese, onion, house sauce.": "یک برگر آنگوس بی‌نقص، پنیر آمریکایی، پیاز و سس مخصوص.",
+      "Smoky barbecue glaze, cheddar, crispy onions, and house pickles.": "سس باربیکیو دودی، چدار، پیاز ترد و خیارشور مخصوص.",
+      "Seared mushrooms, Swiss cheese, and peppery garlic aioli.": "قارچ تفت‌داده، پنیر سوئیسی و آیولی سیر و فلفل.",
+      "Crispy bacon, pickled jalapeños, pepper jack, and flame sauce.": "بیکن ترد، هالوپینوی ترشی، پنیر پپر جک و سس فلیم.",
+      "Juicy tenders with a crunchy golden crust and smoky dip.": "تکه‌های مرغ آبدار با روکش طلایی ترد و سس دودی.",
+      "Crispy chicken tossed in buffalo sauce with cool ranch slaw.": "مرغ ترد با سس بوفالو و سالاد کلم خنک رنچ.",
+      "Grilled chicken, greens, tomato, and herbed yogurt in a warm wrap.": "مرغ گریل‌شده، سبزیجات، گوجه و ماست سبزیجات در نان گرم.",
+      "Golden fries covered in house chili, cheddar, and scallions.": "سیب‌زمینی طلایی با چیلی مخصوص، چدار و پیازچه.",
+      "Sweet potato fries with a crisp edge and citrus seasoning.": "سیب‌زمینی شیرین با لبه‌های ترد و چاشنی مرکبات.",
+      "Seasonal greens, cucumber, tomato, avocado, and lemon dressing.": "سبزی‌های فصل، خیار، گوجه، آووکادو و سس لیمویی.",
+      "Romaine, parmesan, crunchy croutons, and classic Caesar dressing.": "کاهوی رومی، پارمزان، کروتان ترد و سس سزار.",
+      "Thick-cut onion rings in a light buttermilk batter.": "حلقه‌های ضخیم پیاز با خمیر سبک باترمیلکی.",
+      "Creamy three-cheese macaroni finished with toasted crumbs.": "ماکارونی خامه‌ای سه‌پنیره با خرده‌های برشته.",
+      "Fresh lemon juice, a little sweetness, and plenty of ice.": "آب‌لیموی تازه، کمی شیرینی و یخ فراوان.",
+      "Black tea, ripe peach, and a bright squeeze of citrus.": "چای سیاه، هلوی رسیده و کمی مرکبات تازه.",
+      "Burgers": "برگر",
+      "Chicken": "مرغ",
+      "Fries": "سیب‌زمینی",
+      "Shakes": "دسر",
+      "Salads": "سالاد",
+      "Sides": "پیش‌غذا",
+      "Drinks": "نوشیدنی",
+      "Dairy": "لبنیات",
+      "Gluten": "گلوتن",
+      "Egg": "تخم‌مرغ",
+      "None": "بدون آلرژن اعلام‌شده",
+      "Extra American cheese": "پنیر آمریکایی اضافه",
+      "Crispy bacon": "بیکن ترد",
+      "Pickled jalapeños": "هالوپینوی ترشی",
+      "Extra sauce on the side": "سس اضافه در ظرف جدا",
+      "Add a little heat": "کمی تندی اضافه کن",
+      "Free": "رایگان",
+      "Made fresh to order": "پس از سفارش تازه آماده می‌شود",
+      "Your bag is looking hungry.": "سبدت حسابی گرسنه است!",
+      "Give it something good from the menu.": "یک چیز خوشمزه از منو به آن اضافه کن.",
+      "Explore the menu": "دیدن منو",
+      "item": "آیتم",
+      "items": "آیتم",
+      "Subtotal": "جمع جزء",
+      "FLAME10 discount": "تخفیف FLAME10",
+      "Delivery": "هزینهٔ ارسال",
+      "free over $25": "رایگان برای سفارش بالای ۲۵ دلار",
+      "FREE": "رایگان",
+      "Total": "مبلغ کل",
+      "Spice level": "درجهٔ تندی",
+      "of 5": "از ۵",
+      "MILD": "ملایم",
+      "cal": "کالری",
+      "Save": "ذخیرهٔ",
+      "Customize & add": "شخصی‌سازی و افزودن",
+      "added to your bag": " به سبد خرید اضافه شد",
+      "Enter a promo code first.": "ابتدا کد تخفیف را وارد کنید.",
+      "That code didn't catch fire. Try FLAME10.": "این کد معتبر نیست. کد FLAME10 را امتحان کنید.",
+      "10% off — nice one.": "۱۰٪ تخفیف اعمال شد؛ نوش جان!",
+      "Demo checkout — your order is almost ready!": "پرداخت آزمایشی — سفارش شما تقریباً آماده است!",
+      "Invalid promo code.": "کد تخفیف معتبر نیست.",
+      "Midday Melt-Down Combo": "پکیج ناهار ویژه",
+      "Smash burger, fries & house lemonade": "برگر اسمش، سیب‌زمینی و لیموناد مخصوص",
+      "You're on the list. Good things are headed your way.": "عضو خبرنامه شدید؛ خبرهای خوشمزه در راه‌اند!",
+      "Your Custom Burger": "برگر سفارشی تو",
+      "Remove one": "حذف یکی از",
+      "Add one": "افزودن یکی به",
+      "Special offer": "پیشنهاد ویژه",
+      "Customize": "شخصی‌سازی"
+    };
+    const translate = value => currentLanguage === "fa"
+      ? translations[String(value).trim()] ?? String(value)
+      : String(value);
+    const staticTextNodes = [];
+    const staticAttributes = [];
+    const textWalker = document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+    while (textWalker.nextNode()) staticTextNodes.push({node:textWalker.currentNode,original:textWalker.currentNode.nodeValue});
+    document.querySelectorAll("[aria-label],[alt],[placeholder],title").forEach(element => {
+      ["aria-label","alt","placeholder","title"].forEach(attribute => {
+        if (element.hasAttribute(attribute)) staticAttributes.push({element,attribute,original:element.getAttribute(attribute)});
+      });
+    });
+    const englishTitle = document.title;
+    const englishDescription = $('meta[name="description"]').content;
+    let currentLanguage = "fa";
+
+    function applyLanguage(language) {
+      currentLanguage = language;
+      const isPersian = language === "fa";
+      document.documentElement.lang = language;
+      document.documentElement.dir = isPersian ? "rtl" : "ltr";
+      document.title = isPersian ? translate(englishTitle) : englishTitle;
+      $('meta[name="description"]').content = isPersian ? translate(englishDescription) : englishDescription;
+      staticTextNodes.forEach(({node,original}) => {
+        if (node.isConnected) node.nodeValue = isPersian
+          ? original.replace(/^(\s*)([\s\S]*?)(\s*)$/,(_,leading,text,trailing) => leading + translate(text) + trailing)
+          : original;
+      });
+      staticAttributes.forEach(({element,attribute,original}) => {
+        if (element.isConnected) element.setAttribute(attribute,isPersian ? translate(original) : original);
+      });
+      $("#languageToggle").textContent = isPersian ? "English" : "فارسی";
+      $("#languageToggle").setAttribute("aria-label",isPersian ? "Switch language to English" : "Switch language to Persian");
+      $("#languageToggle").dataset.shortLabel = isPersian ? "EN" : "فا";
+      const selectedFilter = $(".filter-btn.active");
+      renderMenu(selectedFilter?.dataset.category || "All");
+      updateCart();
+      if (activeProduct) openCustomize(activeProduct);
+    }
+    async function refreshInventory() {
+      try { const response=await fetch("/api/inventory",{headers:{Accept:"application/json"}}); const result=await response.json(); if(response.ok){inventoryMap=result.inventory||{};const selected=$(".filter-btn.active");renderMenu(selected?.dataset.category||"All");} } catch (_) {}
+    }
+    refreshInventory();
+
+    $("#accountButton").addEventListener("click",()=>location.assign("/account"));
+
+    $("#languageToggle").addEventListener("click",() => {
+      const nextLanguage = currentLanguage === "fa" ? "en" : "fa";
+      localStorage.setItem("flame-craft-language",nextLanguage);
+      applyLanguage(nextLanguage);
+    });
+
+    const menuItems = [
+      { id:"double-smash", name:"The Double Smash", category:"Burgers", price:13, desc:"Two crispy-edged Angus patties, melty American, pickles, Flame sauce.", image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=760&q=80", badge:"Fan favorite", calories:680, allergen:"Dairy", heat:1 },
+      { id:"green-chile", name:"Green Chile Crunch", category:"Burgers", price:14, desc:"Smash patty, roasted green chile, pepper jack, lime crema, crunch.", image:"https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&w=760&q=80", badge:"A little heat", calories:720, allergen:"Dairy", heat:3 },
+      { id:"smoky-bbq", name:"Smokehouse BBQ", category:"Burgers", price:14.5, desc:"Smoky barbecue glaze, cheddar, crispy onions, and house pickles.", image:"https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=760&q=80", badge:"Smokehouse favorite", calories:760, allergen:"Dairy", heat:1 },
+      { id:"mushroom-swiss", name:"Mushroom Swiss Melt", category:"Burgers", price:15.5, desc:"Seared mushrooms, Swiss cheese, and peppery garlic aioli.", image:"https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=760&q=80", badge:"Rich & savory", calories:710, allergen:"Dairy", heat:0 },
+      { id:"jalapeno-bacon", name:"Jalapeño Bacon Stack", category:"Burgers", price:16, desc:"Crispy bacon, pickled jalapeños, pepper jack, and flame sauce.", image:"https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=760&q=80", badge:"Big crunch", calories:790, allergen:"Dairy", heat:3 },
+      { id:"hot-honey", name:"Hot Honey Bird", category:"Chicken", price:12, desc:"Buttermilk-brined chicken, hot honey, cool slaw, toasted brioche.", image:"https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=760&q=80", badge:"Sweet heat", calories:610, allergen:"Gluten", heat:2 },
+      { id:"crispy-chicken", name:"The Crispy Classic", category:"Chicken", price:11, desc:"Golden chicken, shredded lettuce, dill pickles, tangy house mayo.", image:"https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=760&q=80", badge:"All the crunch", calories:570, allergen:"Egg", heat:1 },
+      { id:"crispy-tenders", name:"Golden Chicken Tenders", category:"Chicken", price:10.5, desc:"Juicy tenders with a crunchy golden crust and smoky dip.", image:"https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=760&q=80", badge:"Crispy favorite", calories:620, allergen:"Gluten", heat:1 },
+      { id:"buffalo-chicken", name:"Buffalo Heat Sandwich", category:"Chicken", price:12.5, desc:"Crispy chicken tossed in buffalo sauce with cool ranch slaw.", image:"https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=760&q=80", badge:"Hot & tangy", calories:660, allergen:"Gluten", heat:3 },
+      { id:"grilled-chicken-wrap", name:"Green Garden Chicken Wrap", category:"Chicken", price:13, desc:"Grilled chicken, greens, tomato, and herbed yogurt in a warm wrap.", image:"https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=760&q=80", badge:"Fresh & filling", calories:540, allergen:"Gluten", heat:0 },
+      { id:"loaded-fries", name:"Dirty Bird Fries", category:"Fries", price:9, desc:"Crispy fries, chopped chicken, queso, pickled jalapeños, ranch.", image:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=760&q=80", badge:"Shareable-ish", calories:740, allergen:"Dairy", heat:2 },
+      { id:"truffle-fries", name:"Truffle Parmesan Fries", category:"Fries", price:8, desc:"Hand-cut fries, truffle oil, shaved parmesan, fresh herbs.", image:"https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=760&q=80", badge:"A little fancy", calories:510, allergen:"Dairy", heat:0 },
+      { id:"chili-cheese-fries", name:"Chili Cheese Fries", category:"Fries", price:11, desc:"Golden fries covered in house chili, cheddar, and scallions.", image:"https://images.unsplash.com/photo-1608039829572-78524f79c4c7?auto=format&fit=crop&w=760&q=80", badge:"Loaded comfort", calories:690, allergen:"Dairy", heat:2 },
+      { id:"sweet-potato-fries", name:"Crispy Sweet Potato Fries", category:"Fries", price:8.5, desc:"Sweet potato fries with a crisp edge and citrus seasoning.", image:"https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=760&q=80", badge:"Crisp & golden", calories:460, allergen:"None", heat:0 },
+      { id:"shake", name:"Brown Butter Shake", category:"Shakes", price:7, desc:"Vanilla bean ice cream, brown butter, salted cookie crumble.", image:"https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=760&q=80", badge:"Sweet finish", calories:490, allergen:"Dairy", heat:0 },
+      { id:"choco-cookie", name:"Skillet Cookie", category:"Shakes", price:8, desc:"Warm chocolate chunk cookie, vanilla soft serve, sea salt.", image:"https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=760&q=80", badge:"Just baked", calories:560, allergen:"Gluten", heat:0 },
+      { id:"strawberry-shake", name:"Strawberry Cloud Shake", category:"Shakes", price:7.5, desc:"Real strawberries blended with vanilla bean ice cream.", image:"https://images.unsplash.com/photo-1557142046-c704a3adf364?auto=format&fit=crop&w=760&q=80", badge:"Berry bright", calories:470, allergen:"Dairy", heat:0 },
+      { id:"salted-caramel-shake", name:"Salted Caramel Shake", category:"Shakes", price:7.8, desc:"Silky caramel, vanilla ice cream, and a pinch of sea salt.", image:"https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=760&q=80", badge:"Sweet & salty", calories:520, allergen:"Dairy", heat:0 },
+      { id:"brownie-sundae", name:"Warm Brownie Sundae", category:"Shakes", price:9, desc:"Warm chocolate brownie, vanilla scoop, and fudge drizzle.", image:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=760&q=80", badge:"Extra indulgent", calories:640, allergen:"Dairy", heat:0 },
+      { id:"garden-salad", name:"Market Garden Salad", category:"Salads", price:9.5, desc:"Seasonal greens, cucumber, tomato, avocado, and lemon dressing.", image:"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=760&q=80", badge:"Garden fresh", calories:360, allergen:"None", heat:0 },
+      { id:"caesar-salad", name:"Crispy Caesar Bowl", category:"Salads", price:10.5, desc:"Romaine, parmesan, crunchy croutons, and classic Caesar dressing.", image:"https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=760&q=80", badge:"A crisp classic", calories:430, allergen:"Dairy", heat:0 },
+      { id:"onion-rings", name:"Buttermilk Onion Rings", category:"Sides", price:7, desc:"Thick-cut onion rings in a light buttermilk batter.", image:"https://images.unsplash.com/photo-1639024471283-03518883512d?auto=format&fit=crop&w=760&q=80", badge:"Golden side", calories:390, allergen:"Gluten", heat:0 },
+      { id:"mac-cheese", name:"Creamy Mac & Cheese", category:"Sides", price:8.5, desc:"Creamy three-cheese macaroni finished with toasted crumbs.", image:"https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&w=760&q=80", badge:"Comfort food", calories:520, allergen:"Dairy", heat:0 },
+      { id:"fresh-lemonade", name:"Fresh Pressed Lemonade", category:"Drinks", price:4.5, desc:"Fresh lemon juice, a little sweetness, and plenty of ice.", image:"https://images.unsplash.com/photo-1497534446932-c925b458314e?auto=format&fit=crop&w=760&q=80", badge:"Fresh squeezed", calories:150, allergen:"None", heat:0 },
+      { id:"peach-iced-tea", name:"Peach Garden Iced Tea", category:"Drinks", price:4, desc:"Black tea, ripe peach, and a bright squeeze of citrus.", image:"https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=760&q=80", badge:"Cool & fruity", calories:110, allergen:"None", heat:0 },
+      { id:"classic-smash", name:"The Classic Smash", category:"Burgers", price:11, desc:"One perfect Angus patty, American cheese, onion, house sauce.", image:"https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=760&q=80", badge:"The original", calories:590, allergen:"Dairy", heat:1 }
+    ];
+    const cart = [];
+    async function loadSharedCart() {
+      const match=location.pathname.match(/^\/cart\/([^/]+)$/);
+      if (!match) return;
+      try {
+        const response=await fetch(`/api/cart/share/${encodeURIComponent(match[1])}`,{headers:{Accept:"application/json"}});
+        const result=await response.json();
+        if (!response.ok) throw new Error(result.error);
+        cart.length=0;
+        for (const row of result.items) {
+          const item=menuItems.find(product=>product.id===row.id);
+          if (item) cart.push({key:row.id+(row.details||""),id:item.id,name:item.name,image:item.image,price:item.price,qty:Math.max(1,Math.min(20,row.qty||1)),details:row.details||""});
+        }
+        updateCart(); openDrawer(); showToast("Shared bag loaded.");
+      } catch (_) { showToast("This shared bag is no longer available."); }
+    }
+    let activeProduct = null;
+    let promoApplied = false;
+    let inventoryMap = {};
+    const money = value => "$" + value.toFixed(2);
+    const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+
+    function renderMenu(category="All") {
+      const shown = category === "All" ? menuItems : menuItems.filter(item => item.category === category);
+      $("#menuGrid").innerHTML = shown.map((item,index) => `
+        <article class="menu-card" style="animation-delay:${Math.min(index * 55,220)}ms">
+          <div class="card-image">
+            <img src="${item.image}" alt="${escapeHtml(translate(item.name))}" loading="lazy">
+            <span class="card-badge">${escapeHtml(translate(item.badge))}</span>
+            <button class="card-heart" aria-label="${escapeHtml(translate("Save ") + translate(item.name))}" type="button">♡</button>
+          </div>
+          <div class="card-content">
+            <div class="card-title-row"><h3>${escapeHtml(translate(item.name))}</h3><span class="card-price">${money(item.price)}</span></div>
+            <p class="card-desc">${escapeHtml(translate(item.desc))}</p>
+            <div class="card-meta"><div class="pills"><span class="pill">${item.calories} ${translate("cal")}</span><span class="pill">${escapeHtml(translate(item.allergen))}</span></div><span class="heat" aria-label="${translate("Spice level ")}${item.heat}${translate(" of 5")}">${"♨".repeat(item.heat)}${item.heat ? "" : translate("MILD")}</span></div>
+            <button class="card-add" type="button" data-customize="${item.id}" ${inventoryMap[item.id]?.available===false || (inventoryMap[item.id]?.quantity===0) ? "disabled style=\"opacity:.55;cursor:not-allowed\"" : ""}><span>${inventoryMap[item.id]?.available===false || (inventoryMap[item.id]?.quantity===0) ? "—" : "＋"}</span> ${inventoryMap[item.id]?.available===false || (inventoryMap[item.id]?.quantity===0) ? translate("Sold out") : translate("Customize & add")}</button>
+          </div>
+        </article>`).join("");
+    }
+
+    function showToast(message) {
+      $("#toastText").textContent = translate(message);
+      $("#toast").classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => $("#toast").classList.remove("show"), 2400);
+    }
+
+    function addToCart(item, options={}) {
+      const key = item.id + (options.key || "");
+      const existing = cart.find(row => row.key === key);
+      if (existing) existing.qty += 1;
+      else cart.push({ key, id:item.id, name:item.name, image:item.image, price:item.price, qty:1, details:options.details || "" });
+      updateCart();
+      animateCartFlame();
+      showToast(`${translate(item.name)}${translate(" added to your bag")}`);
+    }
+
+    function animateCartFlame() {
+      const count = $("#cartCount");
+      const trail = $(".cart-flame-trail");
+      count.classList.remove("burst");
+      trail.classList.remove("burning");
+      void count.offsetWidth;
+      count.classList.add("burst");
+      trail.classList.add("burning");
+      setTimeout(() => { count.classList.remove("burst"); trail.classList.remove("burning"); }, 750);
+    }
+
+    function updateCart() {
+      const qty = cart.reduce((sum,row) => sum + row.qty,0);
+      $("#cartCount").textContent = qty;
+      $("#drawerItemCount").textContent = `(${qty} ${translate(qty === 1 ? "item" : "items")})`;
+      $("#cartFooter").hidden = cart.length === 0;
+      if (!cart.length) {
+        $("#cartItems").innerHTML = `<div class="empty-cart"><span style="font-size:38px">♨</span><strong>${translate("Your bag is looking hungry.")}</strong><p>${translate("Give it something good from the menu.")}</p><a class="button" href="#menu" style="margin-top:18px">${translate("Explore the menu")}</a></div>`;
+        promoApplied = false;
+        return;
+      }
+      $("#cartItems").innerHTML = cart.map(row => `
+        <article class="cart-item">
+          <img src="${row.image}" alt="">
+          <div><h3>${escapeHtml(translate(row.name))}</h3><p>${escapeHtml(row.details ? row.details.split(", ").map(translate).join("، ") : translate("Made fresh to order"))}</p>
+            <div class="qty-control"><button type="button" data-qty="${row.key}" data-delta="-1" aria-label="${escapeHtml(translate("Remove one ") + translate(row.name))}">−</button><span>${row.qty}</span><button type="button" data-qty="${row.key}" data-delta="1" aria-label="${escapeHtml(translate("Add one ") + translate(row.name))}">+</button></div>
+          </div><span class="cart-item-price">${money(row.price * row.qty)}</span>
+        </article>`).join("");
+      renderTotals();
+      fetch("/api/recommendations",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({items:cart.map(row=>({id:row.id}))})}).then(response=>response.json()).then(result=>{
+        $("#cartRecommendations").innerHTML=(result.recommendations||[]).map(item=>`<button type="button" class="recommendation" data-recommend="${item.id}">${escapeHtml(translate(item.name))}<strong>${money(item.price)}</strong></button>`).join("");
+      }).catch(()=>{});
+    }
+
+    function renderTotals() {
+      const subtotal = cart.reduce((sum,row) => sum + row.price * row.qty,0);
+      const delivery = subtotal >= 25 ? 0 : 2.5;
+      const discount = promoApplied ? subtotal * .1 : 0;
+      $("#cartTotals").innerHTML = `
+        <div class="total-row"><span>${translate("Subtotal")}</span><span>${money(subtotal)}</span></div>
+        ${promoApplied ? `<div class="total-row"><span>${translate("FLAME10 discount")}</span><span>−${money(discount)}</span></div>` : ""}
+        <div class="total-row"><span>${translate("Delivery")}${subtotal >= 25 ? ` (${translate("free over $25")})` : ""}</span><span>${delivery ? money(delivery) : translate("FREE")}</span></div>
+        <div class="total-row grand"><span>${translate("Total")}</span><span>${money(subtotal - discount + delivery)}</span></div>`;
+    }
+
+    function openDrawer() {
+      $("#scrim").classList.add("visible");
+      $("#cartDrawer").classList.add("open");
+      document.body.classList.add("drawer-open");
+      $("#closeCart").focus();
+    }
+    function closeDrawer() {
+      $("#scrim").classList.remove("visible");
+      $("#cartDrawer").classList.remove("open");
+      document.body.classList.remove("drawer-open");
+    }
+
+    function openCustomize(item) {
+      activeProduct = item;
+      $("#dialogTitle").textContent = translate(item.name);
+      $("#dialogDescription").textContent = translate(item.desc);
+      const isBurger = item.category === "Burgers";
+      const choices = isBurger
+        ? [{name:"Extra American cheese",price:1},{name:"Crispy bacon",price:2},{name:"Pickled jalapeños",price:.75}]
+        : [{name:"Extra sauce on the side",price:.5},{name:"Add a little heat",price:0}];
+      $("#dialogOptions").innerHTML = choices.map(option => `<div class="dialog-option"><label><input type="checkbox" data-extra-price="${option.price}" data-extra-name="${escapeHtml(option.name)}"> ${escapeHtml(translate(option.name))}</label><span>${option.price ? `+$${option.price.toFixed(2)}` : translate("Free")}</span></div>`).join("");
+      $("#dialogPrice").textContent = money(item.price);
+      $("#customDialog").classList.add("open");
+      $("#closeDialog").focus();
+    }
+    function closeCustomize() { $("#customDialog").classList.remove("open"); activeProduct = null; }
+    function updateDialogPrice() {
+      if (!activeProduct) return;
+      const extra = $$('input[type="checkbox"]',$("#dialogOptions")).reduce((sum,input) => sum + (input.checked ? Number(input.dataset.extraPrice) : 0),0);
+      $("#dialogPrice").textContent = money(activeProduct.price + extra);
+    }
+
+    $("#filters").addEventListener("click",event => {
+      const button = event.target.closest("[data-category]");
+      if (!button) return;
+      $$(".filter-btn").forEach(tab => { const selected = tab === button; tab.classList.toggle("active",selected); tab.setAttribute("aria-selected",String(selected)); });
+      renderMenu(button.dataset.category);
+    });
+    $("#menuGrid").addEventListener("click",event => {
+      const trigger = event.target.closest("[data-customize]");
+      if (trigger) openCustomize(menuItems.find(item => item.id === trigger.dataset.customize));
+      const heart = event.target.closest(".card-heart");
+      if (heart) { heart.textContent = heart.textContent === "♡" ? "♥" : "♡"; heart.style.color = heart.textContent === "♥" ? "var(--orange)" : ""; }
+    });
+    $("#openCart").addEventListener("click",openDrawer);
+    $("#closeCart").addEventListener("click",closeDrawer);
+    $("#scrim").addEventListener("click",closeDrawer);
+    $("#closeDialog").addEventListener("click",closeCustomize);
+    $("#customDialog").addEventListener("click",event => { if (event.target === $("#customDialog")) closeCustomize(); });
+    $("#dialogOptions").addEventListener("change",updateDialogPrice);
+    $("#dialogAdd").addEventListener("click",() => {
+      if (!activeProduct) return;
+      const selected = $$('input[type="checkbox"]:checked',$("#dialogOptions"));
+      const extras = selected.reduce((sum,input) => sum + Number(input.dataset.extraPrice),0);
+      const names = selected.map(input => input.dataset.extraName);
+      const details = names.length ? names.join(", ") : "Made fresh to order";
+      addToCart({...activeProduct,price:activeProduct.price + extras},{key:names.sort().join("|"),details});
+      closeCustomize();
+    });
+    $("#cartRecommendations").addEventListener("click",event=>{const button=event.target.closest("[data-recommend]");if(!button)return;const item=menuItems.find(product=>product.id===button.dataset.recommend);if(item)addToCart(item,{details:"Made fresh to order"});});
+    $("#cartItems").addEventListener("click",event => {
+      const button = event.target.closest("[data-qty]");
+      if (!button) return;
+      const row = cart.find(item => item.key === button.dataset.qty);
+      if (!row) return;
+      row.qty += Number(button.dataset.delta);
+      if (row.qty <= 0) cart.splice(cart.indexOf(row),1);
+      updateCart();
+    });
+    $("#applyPromo").addEventListener("click",() => {
+      const value = $("#promoCode").value.trim().toUpperCase();
+      const message = $("#promoMessage");
+      if (!value) { message.textContent = translate("Enter a promo code first."); message.style.color = "#ff9878"; return; }
+      if (value !== "FLAME10") { message.textContent = translate("That code didn't catch fire. Try FLAME10."); message.style.color = "#ff9878"; return; }
+      promoApplied = true;
+      message.textContent = translate("10% off — nice one.");
+      message.style.color = "var(--lime)";
+      renderTotals();
+    });
+    $("#shareCart").addEventListener("click",async () => {
+      if (!cart.length) return;
+      try {
+        const response=await fetch("/api/cart/share",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({items:cart.map(row=>({id:row.id,qty:row.qty,details:row.details}))})});
+        const result=await response.json();
+        if (!response.ok) throw new Error(result.error);
+        const url=new URL(result.url,location.origin);
+        await navigator.clipboard?.writeText(url.href);
+        showToast("Share link copied — your bag is ready to send.");
+      } catch (_) { showToast("Could not share this bag."); }
+    });
+    $("#checkout").addEventListener("click",async () => {
+      if (!cart.length) return;
+      $("#checkoutError").textContent = "";
+      try {
+        const sessionResponse = await fetch("/api/customer/session",{headers:{Accept:"application/json"},credentials:"same-origin",cache:"no-store"});
+        if (sessionResponse.ok) {
+          const session = await sessionResponse.json();
+          $("#customerName").value = session.customer.name;
+          $("#customerPhone").value = session.customer.phone;
+          const defaultAddress = session.addresses.find(address => address.is_default) || session.addresses[0];
+          if (defaultAddress) $("#customerAddress").value = defaultAddress.address;
+        }
+      } catch {
+        $("#checkoutError").textContent = "بارگذاری اطلاعات ذخیره‌شده انجام نشد؛ می‌توانید اطلاعات را دستی وارد کنید.";
+      }
+      $("#checkoutDialog").classList.add("open");
+      $("#customerName").focus();
+    });
+    $("#closeCheckout").addEventListener("click",() => $("#checkoutDialog").classList.remove("open"));
+    $("#deliveryMode").addEventListener("change",event => {
+      $("#scheduledField").hidden = event.target.value !== "scheduled";
+      if (!$("#scheduledAt").value) {
+        const next = new Date(Date.now()+60*60*1000);
+        next.setMinutes(Math.ceil(next.getMinutes()/15)*15,0,0);
+        const local = new Date(next.getTime()-next.getTimezoneOffset()*60000).toISOString().slice(0,16);
+        $("#scheduledAt").value = local;
+      }
+    });
+    let trackingTimer = null;
+    function closeOrderTracking() {
+      $("#trackingDialog").classList.remove("open");
+      if (trackingTimer) clearInterval(trackingTimer);
+      trackingTimer = null;
+    }
+    $("#closeTracking").addEventListener("click",closeOrderTracking);
+    $("#trackingDialog").addEventListener("click",event => { if (event.target === $("#trackingDialog")) closeOrderTracking(); });
+    function renderOrderStatus(status) {
+      const stages = ["pending","preparing","dispatched","delivered"];
+      const index = status === "cancelled" ? -1 : stages.indexOf(status);
+      $$(".track-step").forEach((step,position) => {
+        step.classList.remove("active","complete","cancelled");
+        if (status === "cancelled") {
+          if (position === 0) step.classList.add("cancelled");
+        } else if (position < index) {
+          step.classList.add("complete");
+        } else if (position === index) {
+          step.classList.add("active");
+        }
+      });
+      const messages = {
+        pending:["The kitchen has received your order.","سفارش شما ثبت و منتظر تأیید آشپزخانه است."],
+        preparing:["Our cooks are firing up your order.","سفارش شما در حال آماده‌سازی روی گریل است."],
+        dispatched:["Your order is on the way.","سفارش از رستوران ارسال شد و در مسیر است."],
+        delivered:["Delivered — enjoy every bite.","سفارش تحویل داده شد؛ نوش جان!"],
+        cancelled:["This order was cancelled.","این سفارش لغو شده است."]
+      };
+      const message = messages[status] || messages.pending;
+      $("#trackingMessage").textContent = currentLanguage === "fa" ? message[1] : message[0];
+    }
+    async function pollOrderStatus(reference) {
+      try {
+        const response = await fetch(`/api/orders/${encodeURIComponent(reference)}/status`, { headers:{Accept:"application/json"}, cache:"no-store" });
+        if (!response.ok) return;
+        const result = await response.json();
+        renderOrderStatus(result.status);
+        if (["delivered","cancelled"].includes(result.status) && trackingTimer) {
+          clearInterval(trackingTimer);
+          trackingTimer = null;
+        }
+      } catch (_) { /* Keep the last known status visible if the connection drops. */ }
+    }
+    function openOrderTracking(reference) {
+      $("#trackingReference").textContent = reference;
+      $("#trackingDialog").classList.add("open");
+      renderOrderStatus("pending");
+      pollOrderStatus(reference);
+      if (trackingTimer) clearInterval(trackingTimer);
+      trackingTimer = setInterval(() => pollOrderStatus(reference),5000);
+      $("#closeTracking").focus();
+    }
+    $("#checkoutDialog").addEventListener("click",event => {
+      if (event.target === $("#checkoutDialog")) $("#checkoutDialog").classList.remove("open");
+    });
+    $("#checkoutForm").addEventListener("submit",async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      const submit = $("#placeOrder");
+      const errorMessage = $("#checkoutError");
+      if (location.protocol === "file:") {
+        errorMessage.textContent = translate("Orders require the backend server. Start it with npm start, then open the site using the local URL printed in the terminal; do not open the HTML file directly.");
+        return;
+      }
+      const formData = new FormData(form);
+      submit.disabled = true;
+      errorMessage.textContent = "";
+      try {
+        const response = await fetch("/api/orders", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            customer: {
+              name: formData.get("name"),
+              phone: formData.get("phone"),
+              address: formData.get("address")
+            },
+            website: formData.get("website"),
+            promoCode: promoApplied ? $("#promoCode").value.trim() : "",
+            deliveryMode: $("#deliveryMode").value,
+            scheduledAt: $("#deliveryMode").value === "scheduled" ? $("#scheduledAt").value : null,
+            items: cart.map(row => ({ id:row.id, qty:row.qty, details:row.details }))
+          })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "We could not submit your order. Please try again.");
+        cart.length = 0;
+        promoApplied = false;
+        form.reset();
+        $("#checkoutDialog").classList.remove("open");
+        closeDrawer();
+        updateCart();
+        openOrderTracking(result.reference);
+      } catch (error) {
+        errorMessage.textContent = error instanceof TypeError
+          ? translate("Orders require the backend server. Start it with npm start, then open the site using the local URL printed in the terminal; do not open the HTML file directly.")
+          : translate(error.message || "We could not submit your order. Please try again.");
+      } finally {
+        submit.disabled = false;
+      }
+    });
+    $("#addCombo").addEventListener("click",() => addToCart({id:"midday-combo",name:"Midday Melt-Down Combo",price:16,image:"https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=760&q=80"},{details:"Smash burger, fries & house lemonade"}));
+    $("#menuToggle").addEventListener("click",() => {
+      const open = $("#navLinks").classList.toggle("open");
+      $("#menuToggle").setAttribute("aria-expanded",String(open));
+    });
+    $("#navLinks").addEventListener("click",event => {
+      if (event.target.closest("a")) { $("#navLinks").classList.remove("open"); $("#menuToggle").setAttribute("aria-expanded","false"); }
+    });
+    $("#newsletter").addEventListener("submit",event => {
+      event.preventDefault();
+      const email = $("#email");
+      if (!email.checkValidity()) { email.reportValidity(); return; }
+      $("#formMessage").textContent = translate("You're on the list. Good things are headed your way.");
+      email.value = "";
+    });
+    document.addEventListener("keydown",event => {
+      if (event.key === "Escape") { closeDrawer(); closeCustomize(); closeOrderTracking(); $("#checkoutDialog").classList.remove("open"); $("#navLinks").classList.remove("open"); $("#menuToggle").setAttribute("aria-expanded","false"); }
+    });
+
+    // Builder option groups support one choice per group; topping buttons toggle independently.
+    const builderBase = 12;
+    function updateBurgerPreview() {
+      const bun = $('.option-group[data-group="bun"] .selected').dataset.value;
+      const pattyChoice = $('.option-group[data-group="patty"] .selected').dataset.value;
+      const cheeseChoice = $('.option-group[data-group="cheese"] .selected').dataset.value;
+      const sauceChoice = $('.option-group[data-group="sauce"] .selected').dataset.value;
+      const toppings = $$('.option-group[data-group="topping"] .selected');
+      $(".bun-top").classList.toggle("potato", bun === "Potato bun");
+      $(".cheese").classList.toggle("smoked", cheeseChoice === "Smoked cheddar");
+      $(".cheese").classList.toggle("hidden-layer", cheeseChoice === "No cheese");
+      $(".sauce").classList.toggle("green", sauceChoice === "Green goddess");
+      $(".sauce").classList.toggle("none", sauceChoice === "No sauce");
+      const pattyCount = pattyChoice === "Triple" ? 3 : pattyChoice === "Double" ? 2 : 1;
+      $("#pattyStack").innerHTML = Array.from({length:pattyCount},() => '<div class="patty"></div>').join("");
+      $("#builderToppings").innerHTML = toppings.map(topping => `<div class="builder-topping" title="${escapeHtml(translate(topping.dataset.value))}"></div>`).join("");
+      const price = builderBase + $$(".option.selected").reduce((sum,button) => sum + Number(button.dataset.price),0);
+      $("#buildPrice").textContent = money(price);
+      $("#buildBurger").style.scale = pattyCount === 3 ? "1.12" : pattyCount === 2 ? "1.06" : "1";
+    }
+    $$(".option-group").forEach(group => {
+      group.addEventListener("click",event => {
+        const option = event.target.closest(".option");
+        if (!option) return;
+        const isTopping = group.dataset.group === "topping";
+        if (isTopping) option.classList.toggle("selected");
+        else { $$(".option",group).forEach(button => button.classList.remove("selected")); option.classList.add("selected"); }
+        updateBurgerPreview();
+      });
+    });
+    const burgerPreview = $("#buildBurger");
+    let burgerPointer = null;
+    burgerPreview.addEventListener("pointerdown",event => {
+      burgerPointer = {x:event.clientX,y:event.clientY};
+      burgerPreview.setPointerCapture(event.pointerId);
+      burgerPreview.classList.add("dragging");
+    });
+    burgerPreview.addEventListener("pointermove",event => {
+      if (!burgerPointer) return;
+      const rx = Math.max(-12,Math.min(12,(event.clientY-burgerPointer.y)*-.12));
+      const ry = Math.max(-18,Math.min(18,(event.clientX-burgerPointer.x)*.18));
+      burgerPreview.style.rotate = `${ry}deg`;
+      burgerPreview.style.translate = `0 ${rx*.35}px`;
+    });
+    burgerPreview.addEventListener("pointerup",event => {
+      burgerPointer = null;
+      burgerPreview.classList.remove("dragging");
+      burgerPreview.style.rotate = "0deg";
+      burgerPreview.style.translate = "0 0";
+      burgerPreview.releasePointerCapture(event.pointerId);
+    });
+    updateBurgerPreview();
+    $("#addCustom").addEventListener("click",() => {
+      const selected = $$(".option.selected");
+      const details = selected.map(button => button.dataset.value).join(", ");
+      const price = Number($("#buildPrice").textContent.replace("$",""));
+      addToCart({id:"your-burger",name:"Your Custom Burger",price,image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=760&q=80"},{key:details,details});
+    });
+
+    applyLanguage(localStorage.getItem("flame-craft-language") || "fa");
+    loadSharedCart();
+    // Decorative offer countdown; it resets each day rather than implying a real checkout deadline.
+    let remaining = 4 * 60 * 60 + 32 * 60 + 18;
+    setInterval(() => {
+      remaining = remaining > 0 ? remaining - 1 : 4 * 60 * 60 + 32 * 60 + 18;
+      $("#hours").textContent = String(Math.floor(remaining / 3600)).padStart(2,"0");
+      $("#minutes").textContent = String(Math.floor(remaining % 3600 / 60)).padStart(2,"0");
+      $("#seconds").textContent = String(remaining % 60).padStart(2,"0");
+    },1000);
+  </script>
+</body>
+</html>

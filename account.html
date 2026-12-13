@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10100f">
+  <meta name="robots" content="noindex,nofollow">
+  <title>حساب کاربری | فلیم اَند کرافت</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/delivery-map.css">
+  <style>
+    :root{color-scheme:dark;--ink:#10100f;--panel:#1b1b18;--paper:#f4f0e8;--muted:#a6a49b;--line:rgba(255,255,255,.11);--orange:#ff642d;--amber:#ffb23e;--lime:#b8d772}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 86% 0,rgba(255,100,45,.11),transparent 35%),var(--ink);color:var(--paper);font-family:"Vazirmatn","DM Sans",sans-serif;min-height:100vh}
+    button,input,textarea{font:inherit}button{color:inherit}a{color:inherit;text-decoration:none}.shell{width:min(1120px,calc(100% - 32px));margin:auto}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 0;border-bottom:1px solid var(--line)}.brand{font-weight:800;letter-spacing:.03em}.brand b{color:var(--orange)}.header-links{display:flex;gap:10px}
+    .button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 15px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.04);cursor:pointer;font-size:12px;font-weight:700}.button.primary{border-color:transparent;background:var(--orange);color:#17120f}.button.danger{color:#ff9878}.button:disabled{opacity:.55;cursor:wait}
+    main{padding:34px 0 70px}.page-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}.page-head h1{margin:0;font-size:clamp(28px,5vw,42px)}.muted{color:var(--muted);font-size:13px;line-height:1.8}
+    .card{padding:20px;border:1px solid var(--line);border-radius:16px;background:rgba(27,27,24,.92);box-shadow:0 16px 48px rgba(0,0,0,.15)}.auth{width:min(480px,100%);margin:38px auto}.auth h1{margin:0}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0}.tabs button{min-height:42px;border:1px solid var(--line);border-radius:9px;background:transparent;cursor:pointer}.tabs button.active{border-color:rgba(255,100,45,.55);background:rgba(255,100,45,.1);color:var(--amber)}
+    form{display:grid;gap:13px}label{display:grid;gap:6px;color:#d4d1c8;font-size:12px}input,textarea{width:100%;min-height:42px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#11110f;color:var(--paper)}textarea{min-height:85px;resize:vertical}.error{min-height:20px;color:#ff9878;font-size:12px}.success{color:var(--lime);font-size:12px}
+    .dashboard[hidden],.auth[hidden],form[hidden]{display:none}.welcome{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}.welcome h1{margin:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat{padding:16px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.025)}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;margin-top:8px;color:var(--amber);font-size:20px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card h2{margin:0 0 14px;font-size:18px}.profile-form{grid-template-columns:1fr 1fr}.profile-form .wide{grid-column:1/-1}.referral{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px;border:1px dashed rgba(255,178,62,.45);border-radius:10px}.referral code{direction:ltr;color:var(--amber);font-size:15px}
+    .records{display:grid;gap:9px}.record{padding:13px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.018)}.record-head{display:flex;justify-content:space-between;gap:10px}.record small,.record p{color:var(--muted);font-size:11px}.record p{margin:8px 0 0;line-height:1.7}.status{color:var(--lime);font-size:11px}.record-actions{display:flex;gap:6px;margin-top:10px}.record-actions .button{min-height:32px;font-size:10px}.address-form{margin-top:15px;padding-top:15px;border-top:1px solid var(--line)}.empty{text-align:center;padding:24px;color:var(--muted);font-size:12px}
+    @media(max-width:700px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.profile-form{grid-template-columns:1fr}.profile-form .wide{grid-column:auto}.page-head,.welcome{align-items:flex-start;flex-direction:column}.header-links .button{padding-inline:10px}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <a class="brand" href="/"><b>FLAME</b> & CRAFT</a>
+      <nav class="header-links" aria-label="ناوبری حساب">
+        <a class="button" href="/">بازگشت به سایت</a>
+        <button class="button danger" id="logoutButton" type="button" hidden>خروج</button>
+      </nav>
+    </header>
+    <main>
+      <section class="auth card" id="authView" hidden>
+        <h1 id="authTitle">به خانوادهٔ فلیم خوش آمدید</h1>
+        <p class="muted" id="authDescription">برای ساخت حساب، فرم ثبت‌نام را تکمیل کنید. در دفعات بعد وارد حساب خود شوید.</p>
+        <div class="tabs"><button class="active" id="registerTab" type="button">ثبت‌نام</button><button id="loginTab" type="button">ورود</button></div>
+        <form id="registerForm">
+          <label>نام و نام خانوادگی<input name="name" autocomplete="name" minlength="2" maxlength="100" required></label>
+          <label>ایمیل<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+          <label>شماره تماس<input name="phone" type="tel" autocomplete="tel" minlength="8" maxlength="24" required></label>
+          <label>رمز عبور<input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="200" required></label>
+          <button class="button primary" type="submit">ساخت حساب و ورود</button>
+        </form>
+        <form id="loginForm" hidden>
+          <label>ایمیل<input name="email" type="email" autocomplete="email" required></label>
+          <label>رمز عبور<input name="password" type="password" autocomplete="current-password" minlength="8" required></label>
+          <button class="button primary" type="submit">ورود به حساب</button>
+        </form>
+        <p class="error" id="authError" role="alert"></p>
+      </section>
+
+      <section class="dashboard" id="dashboard" hidden>
+        <div class="welcome">
+          <div><p class="muted">پنل مشتری</p><h1 id="welcomeName">سلام!</h1></div>
+          <button class="button" id="reloadButton" type="button">به‌روزرسانی</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><small>امتیازهای وفاداری</small><strong id="pointsValue">۰</strong></div>
+          <div class="stat"><small>تعداد سفارش‌ها</small><strong id="ordersValue">۰</strong></div>
+          <div class="stat"><small>نشانی‌های ذخیره‌شده</small><strong id="addressesValue">۰</strong></div>
+        </div>
+        <div class="grid">
+          <section class="card">
+            <h2>اطلاعات حساب</h2>
+            <form class="profile-form" id="profileForm">
+              <label>نام<input name="name" autocomplete="name" minlength="2" maxlength="100" required></label>
+              <label>ایمیل<input name="email" type="email" disabled></label>
+              <label class="wide">شماره تماس<input name="phone" type="tel" autocomplete="tel" minlength="8" maxlength="24" required></label>
+              <button class="button primary wide" type="submit">ذخیرهٔ تغییرات</button>
+            </form>
+            <p class="success" id="profileMessage" aria-live="polite"></p>
+          </section>
+          <section class="card">
+            <h2>باشگاه وفاداری و دعوت دوستان</h2>
+            <p class="muted">با هر سفارش ثبت‌شده امتیاز می‌گیرید. کد معرفی اختصاصی خود را برای دوستانتان بفرستید.</p>
+            <div class="referral"><span>کد معرفی شما</span><code id="referralCode"></code></div>
+            <button class="button" id="shareReferral" type="button" style="margin-top:12px">کپی / اشتراک‌گذاری کد</button>
+            <p class="success" id="referralMessage" aria-live="polite"></p>
+          </section>
+          <section class="card">
+            <h2>دفترچهٔ نشانی‌ها</h2>
+            <div class="records" id="addressList"></div>
+            <form class="address-form" id="addressForm">
+              <label>عنوان نشانی<input name="label" placeholder="مثلاً خانه یا محل کار" maxlength="40" required></label>
+              <label>نشانی کامل<textarea name="address" minlength="8" maxlength="500" required></textarea></label>
+              <label><span><input name="isDefault" type="checkbox" style="width:auto;min-height:0"> نشانی پیش‌فرض</span></label>
+              <button class="button primary" type="submit">افزودن نشانی</button>
+            </form>
+            <p class="error" id="addressError" role="alert"></p>
+          </section>
+          <section class="card">
+            <h2>سفارش‌های من</h2>
+            <div class="records" id="orderList"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/delivery-map.js" defer></script>
+  <script src="/account.js" defer></script>
+</body>
+</html>
